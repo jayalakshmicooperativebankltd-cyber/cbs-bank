@@ -1,0 +1,48 @@
+:root {
+  --navy: #153450;
+  --blue: #1864aa;
+  --ink: #202e3d;
+  --muted: #536679;
+  --bg: #f4f6f9;
+  --line: #dce3eb;
+}
+body { font-family: Inter, system-ui, sans-serif; }
+#app-view .topbar { height: auto; min-height: 72px; }
+#app-view .topbar .container { width: 100%; padding: 10px clamp(14px, 3vw, 36px); }
+#app-view .brand { max-height: 48px; max-width: min(42vw, 270px); object-fit: contain; }
+#app-view .app-shell { grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - 72px); }
+#app-view .sidebar { padding: 16px 12px; background: #fff; color: var(--ink); border-right: 1px solid var(--line); }
+.portal-nav-title { margin: 2px 9px 15px; color: var(--navy); font-size: 17px; font-weight: 750; }
+.portal-nav-section { margin: 0 0 15px; min-width: 0; }
+.portal-nav-heading { margin: 0 9px 4px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+#app-view .navbtn { margin: 0; padding: 9px; border-radius: 7px; font-size: 13px; color: var(--ink); }
+#app-view .navbtn:hover { color: var(--navy); background: #f1f5f9; }
+#app-view .navbtn.active { color: var(--navy); background: #e6eff9; box-shadow: inset 3px 0 #1864aa; }
+#app-view .main { width: 100%; max-width: 1520px; margin: 0 auto; padding: clamp(16px, 3vw, 34px); }
+#app-view .page-head { flex-wrap: wrap; }
+#app-view .page-head h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.025em; }
+#app-view .card, #app-view .table-wrap { border-radius: 10px; box-shadow: none; }
+#app-view .card { min-width: 0; }
+#app-view .card + .card { margin-top: 12px; }
+#app-view .grid > .card { margin-top: 0; }
+#app-view .btn { border-radius: 7px; }
+#app-view .field input, #app-view .field select, #app-view .field textarea { border-radius: 7px; }
+#app-view :is(button, a, input, select, textarea):focus-visible { outline: 2px solid #1864aa; outline-offset: 2px; }
+.portal-menu-toggle { display: none; }
+#loan-terms-preview { grid-column: 1 / -1; display: block; background: #edf4fb; border-radius: 8px; padding: 12px; color: var(--navy); }
+#app-view #loan-servicing-panel { margin-top: 20px; }
+#app-view #loan-servicing-panel form + form { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+@media (max-width: 820px) {
+  #app-view .app-shell { display: block; }
+  #app-view .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+  .portal-menu-toggle { display: block; width: 100%; padding: 10px; text-align: left; border: 1px solid var(--line); border-radius: 7px; color: var(--navy); background: #f2f6fa; font-weight: 700; }
+  .portal-nav-title { display: none; }
+  .portal-nav-content { display: none; }
+  .portal-nav-content.is-open { display: block; padding-top: 10px; }
+  #app-view .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #app-view .forms { grid-template-columns: minmax(0, 1fr); }
+  #app-view .userbox { gap: 5px; font-size: 11px; }
+  #app-view .main { padding: 16px; }
+}
+
+#app-view .sidebar { border-top: 3px solid #155354; }

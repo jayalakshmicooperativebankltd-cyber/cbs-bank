@@ -1,0 +1,21 @@
+Options -Indexes
+DirectoryIndex home.php index.php
+# Custom 404 — avoids some hosts injecting malware scripts on default error pages (e.g. directfwd / sk-jspark_init).
+ErrorDocument 404 /404.php
+RewriteEngine On
+RewriteRule ^favicon\.ico$ customer-web/assets/icon.png [L]
+# Razorpay sends POST to https://collections.jlkcbank.in/ (domain root) — hand off to the verified webhook handler.
+RewriteCond %{REQUEST_METHOD} =POST
+RewriteRule ^$ webhook/razorpay.php [L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{ENV:FORCE_HTTPS} =true
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+</IfModule>
+<FilesMatch "(^\.env|\.sql$|\.log$|^error_log$|composer\.(json|lock)$)">
+  Require all denied
+</FilesMatch>

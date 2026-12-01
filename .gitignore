@@ -1,0 +1,29 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+.env
+.env.*
+!.env.example
+!.env.sms.example
+*.zip
+storage/
+backup_c11/
+filechanges/
+android-sms-relay (3)/
+JAYALAKSHMI_CBS_V7_WINDOWS_READY/
+qrcode imgs/
+*.pdf
+*.bak
+error_log
+*.log
+database.sql
+**/build/
+**/.gradle/
+local.properties
+*.keystore
+*.jks

@@ -1,0 +1,4 @@
+Portal: Customer Web Banking
+Public URL: https://customer2.jlkcbank.in/
+Central API: https://centralcore.jlkcbank.in
+Set environment: CBS_API_BASE=https://centralcore.jlkcbank.in

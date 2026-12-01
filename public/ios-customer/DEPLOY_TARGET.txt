@@ -1,0 +1,5 @@
+Portal/App: iOS Customer PWA source package
+Suggested URL: https://customer2.jlkcbank.in/ios/
+Central API: https://centralcore.jlkcbank.in
+Set environment: CBS_API_BASE=https://centralcore.jlkcbank.in
+Note: native IPA requires Apple build/signing; this package is the installable web/PWA channel.

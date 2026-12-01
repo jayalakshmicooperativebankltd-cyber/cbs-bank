@@ -1,0 +1,5 @@
+Portal/App: Android Customer PWA source package
+Suggested URL: https://customer2.jlkcbank.in/android/
+Central API: https://centralcore.jlkcbank.in
+Set environment: CBS_API_BASE=https://centralcore.jlkcbank.in
+Note: native APK/AAB requires Android build/signing; this package is the installable web/PWA channel.

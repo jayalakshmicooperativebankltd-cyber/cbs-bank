@@ -1,0 +1,1276 @@
+[
+  {
+    "path": "/api/admin/access-reviews",
+    "methods": [
+      "POST"
+    ],
+    "name": "access_review_create"
+  },
+  {
+    "path": "/api/admin/access-reviews/{review_id}/complete",
+    "methods": [
+      "POST"
+    ],
+    "name": "access_review_complete"
+  },
+  {
+    "path": "/api/admin/accounts",
+    "methods": [
+      "GET"
+    ],
+    "name": "accounts"
+  },
+  {
+    "path": "/api/admin/accounts",
+    "methods": [
+      "POST"
+    ],
+    "name": "open_account"
+  },
+  {
+    "path": "/api/admin/advanced/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "name": "advanced_dashboard"
+  },
+  {
+    "path": "/api/admin/approvals",
+    "methods": [
+      "POST"
+    ],
+    "name": "request_approval"
+  },
+  {
+    "path": "/api/admin/approvals/{approval_id}/{decision}",
+    "methods": [
+      "POST"
+    ],
+    "name": "decide_approval"
+  },
+  {
+    "path": "/api/admin/audit",
+    "methods": [
+      "GET"
+    ],
+    "name": "audit_log"
+  },
+  {
+    "path": "/api/admin/audit/branch/{branch_id}",
+    "methods": [
+      "GET"
+    ],
+    "name": "branch_audit"
+  },
+  {
+    "path": "/api/admin/audit/branch/{branch_id}/close",
+    "methods": [
+      "POST"
+    ],
+    "name": "close_branch_day"
+  },
+  {
+    "path": "/api/admin/audit/branch/{branch_id}/report.pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "branch_audit_report"
+  },
+  {
+    "path": "/api/admin/branches",
+    "methods": [
+      "GET"
+    ],
+    "name": "branches"
+  },
+  {
+    "path": "/api/admin/branches",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_branch"
+  },
+  {
+    "path": "/api/admin/bureau/consent",
+    "methods": [
+      "POST"
+    ],
+    "name": "bureau_consent"
+  },
+  {
+    "path": "/api/admin/bureau/request/{customer_id}",
+    "methods": [
+      "POST"
+    ],
+    "name": "bureau_request"
+  },
+  {
+    "path": "/api/admin/cards",
+    "methods": [
+      "POST"
+    ],
+    "name": "card_request"
+  },
+  {
+    "path": "/api/admin/cards/{card_id}/{action}",
+    "methods": [
+      "POST"
+    ],
+    "name": "card_action"
+  },
+  {
+    "path": "/api/admin/cash/deposit",
+    "methods": [
+      "POST"
+    ],
+    "name": "cash_deposit"
+  },
+  {
+    "path": "/api/admin/cash/withdraw",
+    "methods": [
+      "POST"
+    ],
+    "name": "cash_withdraw"
+  },
+  {
+    "path": "/api/admin/charges/run-minimum-balance",
+    "methods": [
+      "POST"
+    ],
+    "name": "run_minbal"
+  },
+  {
+    "path": "/api/admin/collections/pending",
+    "methods": [
+      "GET"
+    ],
+    "name": "admin_collection_pending"
+  },
+  {
+    "path": "/api/admin/collections/{collection_id}/settle",
+    "methods": [
+      "POST"
+    ],
+    "name": "settle_collection"
+  },
+  {
+    "path": "/api/admin/compliance/screen",
+    "methods": [
+      "POST"
+    ],
+    "name": "compliance_screen"
+  },
+  {
+    "path": "/api/admin/customer-changes",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_customer_changes"
+  },
+  {
+    "path": "/api/admin/customer-changes/{request_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_customer_change"
+  },
+  {
+    "path": "/api/admin/customer-transfers",
+    "methods": [
+      "GET"
+    ],
+    "name": "admin_customer_transfers"
+  },
+  {
+    "path": "/api/admin/customer-transfers/{transfer_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_customer_transfer"
+  },
+  {
+    "path": "/api/admin/customer-transfers/{transfer_id}/provider-result",
+    "methods": [
+      "POST"
+    ],
+    "name": "finalize_external_transfer"
+  },
+  {
+    "path": "/api/admin/customer-transfers/{transfer_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "name": "reject_customer_transfer"
+  },
+  {
+    "path": "/api/admin/customers",
+    "methods": [
+      "GET"
+    ],
+    "name": "customers"
+  },
+  {
+    "path": "/api/admin/customers",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_customer"
+  },
+  {
+    "path": "/api/admin/customers/{customer_id}/kyc/approve-manual",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_manual_kyc"
+  },
+  {
+    "path": "/api/admin/dashboard",
+    "methods": [
+      "GET"
+    ],
+    "name": "dashboard"
+  },
+  {
+    "path": "/api/admin/data-export",
+    "methods": [
+      "POST"
+    ],
+    "name": "data_export"
+  },
+  {
+    "path": "/api/admin/data-export/{job_id}/download",
+    "methods": [
+      "GET"
+    ],
+    "name": "data_export_download"
+  },
+  {
+    "path": "/api/admin/deposit-liens",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_lien"
+  },
+  {
+    "path": "/api/admin/deposit-liens/{lien_id}/release",
+    "methods": [
+      "POST"
+    ],
+    "name": "release_lien"
+  },
+  {
+    "path": "/api/admin/documents",
+    "methods": [
+      "GET"
+    ],
+    "name": "documents"
+  },
+  {
+    "path": "/api/admin/documents/upload",
+    "methods": [
+      "POST"
+    ],
+    "name": "upload_document"
+  },
+  {
+    "path": "/api/admin/finance/statements",
+    "methods": [
+      "GET"
+    ],
+    "name": "financial_statements"
+  },
+  {
+    "path": "/api/admin/finance/trial-balance",
+    "methods": [
+      "GET"
+    ],
+    "name": "trial_balance"
+  },
+  {
+    "path": "/api/admin/fraud/evaluate",
+    "methods": [
+      "POST"
+    ],
+    "name": "fraud_evaluate"
+  },
+  {
+    "path": "/api/admin/fraud/rules",
+    "methods": [
+      "POST"
+    ],
+    "name": "fraud_rule_create"
+  },
+  {
+    "path": "/api/admin/gold-auctions",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_auction"
+  },
+  {
+    "path": "/api/admin/gold-auctions/{auction_id}/settle",
+    "methods": [
+      "POST"
+    ],
+    "name": "settle_auction"
+  },
+  {
+    "path": "/api/admin/group-loans/create",
+    "methods": [
+      "POST"
+    ],
+    "name": "group_loan"
+  },
+  {
+    "path": "/api/admin/incidents",
+    "methods": [
+      "POST"
+    ],
+    "name": "incident_create"
+  },
+  {
+    "path": "/api/admin/incidents/{incident_id}/resolve",
+    "methods": [
+      "POST"
+    ],
+    "name": "incident_resolve"
+  },
+  {
+    "path": "/api/admin/integrations",
+    "methods": [
+      "GET"
+    ],
+    "name": "integrations"
+  },
+  {
+    "path": "/api/admin/interbranch",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_interbranch"
+  },
+  {
+    "path": "/api/admin/interbranch/{transfer_id}/settle",
+    "methods": [
+      "POST"
+    ],
+    "name": "settle_interbranch"
+  },
+  {
+    "path": "/api/admin/interest/accrue-savings",
+    "methods": [
+      "POST"
+    ],
+    "name": "accrue_savings"
+  },
+  {
+    "path": "/api/admin/interest/post-savings",
+    "methods": [
+      "POST"
+    ],
+    "name": "post_savings_interest"
+  },
+  {
+    "path": "/api/admin/interest/rates",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_interest_rates"
+  },
+  {
+    "path": "/api/admin/interest/rates",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_interest_rate"
+  },
+  {
+    "path": "/api/admin/liquidity",
+    "methods": [
+      "GET"
+    ],
+    "name": "liquidity"
+  },
+  {
+    "path": "/api/admin/loan-products",
+    "methods": [
+      "GET"
+    ],
+    "name": "loan_products"
+  },
+  {
+    "path": "/api/admin/loans",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_loans"
+  },
+  {
+    "path": "/api/admin/loans/apply",
+    "methods": [
+      "POST"
+    ],
+    "name": "apply_loan"
+  },
+  {
+    "path": "/api/admin/loans/{loan_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_loan"
+  },
+  {
+    "path": "/api/admin/loans/{loan_id}/disburse",
+    "methods": [
+      "POST"
+    ],
+    "name": "disburse"
+  },
+  {
+    "path": "/api/admin/loans/{loan_id}/gold-collateral",
+    "methods": [
+      "POST"
+    ],
+    "name": "gold_collateral"
+  },
+  {
+    "path": "/api/admin/loans/{loan_id}/repay-cash",
+    "methods": [
+      "POST"
+    ],
+    "name": "repay_cash"
+  },
+  {
+    "path": "/api/admin/migration/batches",
+    "methods": [
+      "GET"
+    ],
+    "name": "migration_batches"
+  },
+  {
+    "path": "/api/admin/migration/upload",
+    "methods": [
+      "POST"
+    ],
+    "name": "migration_upload"
+  },
+  {
+    "path": "/api/admin/mock-apis",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_mock_services"
+  },
+  {
+    "path": "/api/admin/mock-apis/calls/history",
+    "methods": [
+      "GET"
+    ],
+    "name": "mock_history"
+  },
+  {
+    "path": "/api/admin/mock-apis/calls/{call_id}/resolve",
+    "methods": [
+      "POST"
+    ],
+    "name": "resolve_mock_call"
+  },
+  {
+    "path": "/api/admin/mock-apis/{service_id:path}/detail",
+    "methods": [
+      "GET"
+    ],
+    "name": "mock_service_detail"
+  },
+  {
+    "path": "/api/admin/mock-apis/{service_id:path}/test",
+    "methods": [
+      "POST"
+    ],
+    "name": "test_mock_service"
+  },
+  {
+    "path": "/api/admin/period-close/precheck",
+    "methods": [
+      "GET"
+    ],
+    "name": "period_precheck"
+  },
+  {
+    "path": "/api/admin/period-close/run",
+    "methods": [
+      "POST"
+    ],
+    "name": "run_period_close"
+  },
+  {
+    "path": "/api/admin/recovery/cases",
+    "methods": [
+      "GET"
+    ],
+    "name": "recovery_cases"
+  },
+  {
+    "path": "/api/admin/recovery/scan",
+    "methods": [
+      "POST"
+    ],
+    "name": "recovery_scan"
+  },
+  {
+    "path": "/api/admin/recovery/{case_id}/action",
+    "methods": [
+      "POST"
+    ],
+    "name": "recovery_action"
+  },
+  {
+    "path": "/api/admin/services/452",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_services"
+  },
+  {
+    "path": "/api/admin/services/452/executions/{execution_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_execution"
+  },
+  {
+    "path": "/api/admin/services/452/executions/{execution_id}/reject",
+    "methods": [
+      "POST"
+    ],
+    "name": "reject_execution"
+  },
+  {
+    "path": "/api/admin/services/452/stats/coverage",
+    "methods": [
+      "GET"
+    ],
+    "name": "coverage"
+  },
+  {
+    "path": "/api/admin/services/452/{service_id:path}/detail",
+    "methods": [
+      "GET"
+    ],
+    "name": "service_detail"
+  },
+  {
+    "path": "/api/admin/services/452/{service_id:path}/report",
+    "methods": [
+      "GET"
+    ],
+    "name": "service_report"
+  },
+  {
+    "path": "/api/admin/services/452/{service_id:path}/run",
+    "methods": [
+      "POST"
+    ],
+    "name": "run_service"
+  },
+  {
+    "path": "/api/admin/services/implementation-matrix",
+    "methods": [
+      "GET"
+    ],
+    "name": "service_matrix"
+  },
+  {
+    "path": "/api/admin/suspense",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_suspense"
+  },
+  {
+    "path": "/api/admin/suspense/{suspense_id}/resolve",
+    "methods": [
+      "POST"
+    ],
+    "name": "resolve_suspense"
+  },
+  {
+    "path": "/api/admin/tax/rules",
+    "methods": [
+      "POST"
+    ],
+    "name": "tax_rule"
+  },
+  {
+    "path": "/api/admin/teller/open",
+    "methods": [
+      "POST"
+    ],
+    "name": "teller_open"
+  },
+  {
+    "path": "/api/admin/teller/{till_id}/close",
+    "methods": [
+      "POST"
+    ],
+    "name": "teller_close"
+  },
+  {
+    "path": "/api/admin/upi/orders",
+    "methods": [
+      "GET"
+    ],
+    "name": "admin_upi_orders"
+  },
+  {
+    "path": "/api/admin/upi/sandbox/{order_ref}/confirm",
+    "methods": [
+      "POST"
+    ],
+    "name": "confirm_sandbox_upi"
+  },
+  {
+    "path": "/api/admin/users",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_user"
+  },
+  {
+    "path": "/api/admin/workflows/item/{item_id}/transition",
+    "methods": [
+      "POST"
+    ],
+    "name": "transition_work_item"
+  },
+  {
+    "path": "/api/admin/workflows/{service_id}",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_work_items"
+  },
+  {
+    "path": "/api/admin/workflows/{service_id}",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_work_item"
+  },
+  {
+    "path": "/api/auth/login",
+    "methods": [
+      "POST"
+    ],
+    "name": "login"
+  },
+  {
+    "path": "/api/cms/accounting/cash-book",
+    "methods": [
+      "GET"
+    ],
+    "name": "cash_book"
+  },
+  {
+    "path": "/api/cms/accounting/day-book",
+    "methods": [
+      "GET"
+    ],
+    "name": "day_book"
+  },
+  {
+    "path": "/api/cms/accounting/gl",
+    "methods": [
+      "GET"
+    ],
+    "name": "gl_report"
+  },
+  {
+    "path": "/api/cms/accounting/statements",
+    "methods": [
+      "GET"
+    ],
+    "name": "statements"
+  },
+  {
+    "path": "/api/cms/accounting/trial-balance",
+    "methods": [
+      "GET"
+    ],
+    "name": "trial_balance"
+  },
+  {
+    "path": "/api/cms/advisors",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_advisors"
+  },
+  {
+    "path": "/api/cms/advisors",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_advisor"
+  },
+  {
+    "path": "/api/cms/bulk-payments",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_bulk"
+  },
+  {
+    "path": "/api/cms/bulk-payments",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_bulk"
+  },
+  {
+    "path": "/api/cms/bulk-payments/{batch_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_bulk"
+  },
+  {
+    "path": "/api/cms/business",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_business"
+  },
+  {
+    "path": "/api/cms/business",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_business"
+  },
+  {
+    "path": "/api/cms/business-day",
+    "methods": [
+      "GET"
+    ],
+    "name": "business_day"
+  },
+  {
+    "path": "/api/cms/change-password",
+    "methods": [
+      "POST"
+    ],
+    "name": "change_password"
+  },
+  {
+    "path": "/api/cms/cheques",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_cheques"
+  },
+  {
+    "path": "/api/cms/cheques",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_cheque"
+  },
+  {
+    "path": "/api/cms/cheques/counts",
+    "methods": [
+      "GET"
+    ],
+    "name": "cheque_counts"
+  },
+  {
+    "path": "/api/cms/cheques/{cheque_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_cheque"
+  },
+  {
+    "path": "/api/cms/cheques/{cheque_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "name": "cancel_cheque"
+  },
+  {
+    "path": "/api/cms/cheques/{cheque_id}/clear",
+    "methods": [
+      "POST"
+    ],
+    "name": "clear_cheque"
+  },
+  {
+    "path": "/api/cms/close-day",
+    "methods": [
+      "POST"
+    ],
+    "name": "close_day"
+  },
+  {
+    "path": "/api/cms/close-day/precheck",
+    "methods": [
+      "GET"
+    ],
+    "name": "close_day_precheck"
+  },
+  {
+    "path": "/api/cms/contra",
+    "methods": [
+      "POST"
+    ],
+    "name": "contra"
+  },
+  {
+    "path": "/api/cms/deposits",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_deposits"
+  },
+  {
+    "path": "/api/cms/deposits",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_deposit"
+  },
+  {
+    "path": "/api/cms/deposits/{deposit_id}/mature",
+    "methods": [
+      "POST"
+    ],
+    "name": "mature_deposit"
+  },
+  {
+    "path": "/api/cms/deposits/{deposit_id}/premature",
+    "methods": [
+      "POST"
+    ],
+    "name": "premature_deposit"
+  },
+  {
+    "path": "/api/cms/deposits/{deposit_id}/renew",
+    "methods": [
+      "POST"
+    ],
+    "name": "renew_deposit"
+  },
+  {
+    "path": "/api/cms/entry-approvals",
+    "methods": [
+      "GET"
+    ],
+    "name": "entry_approvals"
+  },
+  {
+    "path": "/api/cms/fund-transfers",
+    "methods": [
+      "GET"
+    ],
+    "name": "transfers"
+  },
+  {
+    "path": "/api/cms/fund-transfers",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_transfer"
+  },
+  {
+    "path": "/api/cms/fund-transfers/{transfer_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_transfer"
+  },
+  {
+    "path": "/api/cms/gl-master",
+    "methods": [
+      "GET"
+    ],
+    "name": "gl_master_list"
+  },
+  {
+    "path": "/api/cms/gl-master",
+    "methods": [
+      "POST"
+    ],
+    "name": "gl_master_create"
+  },
+  {
+    "path": "/api/cms/masters",
+    "methods": [
+      "GET"
+    ],
+    "name": "master_types"
+  },
+  {
+    "path": "/api/cms/masters/{master_type}",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_master"
+  },
+  {
+    "path": "/api/cms/masters/{master_type}",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_master"
+  },
+  {
+    "path": "/api/cms/masters/{master_type}/{item_id}",
+    "methods": [
+      "PATCH"
+    ],
+    "name": "update_master"
+  },
+  {
+    "path": "/api/cms/menu-manifest",
+    "methods": [
+      "GET"
+    ],
+    "name": "menu_manifest"
+  },
+  {
+    "path": "/api/cms/operators",
+    "methods": [
+      "GET"
+    ],
+    "name": "operators"
+  },
+  {
+    "path": "/api/cms/passbook/{account_no}",
+    "methods": [
+      "GET"
+    ],
+    "name": "passbook"
+  },
+  {
+    "path": "/api/cms/pos/batches",
+    "methods": [
+      "GET"
+    ],
+    "name": "pos_batches"
+  },
+  {
+    "path": "/api/cms/pos/devices",
+    "methods": [
+      "GET"
+    ],
+    "name": "pos_devices"
+  },
+  {
+    "path": "/api/cms/pos/devices",
+    "methods": [
+      "POST"
+    ],
+    "name": "pos_device_create"
+  },
+  {
+    "path": "/api/cms/pos/export/{device_id}",
+    "methods": [
+      "POST"
+    ],
+    "name": "pos_export"
+  },
+  {
+    "path": "/api/cms/pos/import/{device_id}",
+    "methods": [
+      "POST"
+    ],
+    "name": "pos_import"
+  },
+  {
+    "path": "/api/cms/print/scheme-certificate/{deposit_id}.pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "scheme_certificate"
+  },
+  {
+    "path": "/api/cms/print/share-certificate/{share_id}.pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "share_certificate"
+  },
+  {
+    "path": "/api/cms/print/voucher/{voucher_id}.pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "voucher_pdf"
+  },
+  {
+    "path": "/api/cms/reports/{report_type}",
+    "methods": [
+      "GET"
+    ],
+    "name": "report"
+  },
+  {
+    "path": "/api/cms/reports/{report_type}.csv",
+    "methods": [
+      "GET"
+    ],
+    "name": "report_csv"
+  },
+  {
+    "path": "/api/cms/roles",
+    "methods": [
+      "GET"
+    ],
+    "name": "roles"
+  },
+  {
+    "path": "/api/cms/roles",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_role"
+  },
+  {
+    "path": "/api/cms/shares",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_shares"
+  },
+  {
+    "path": "/api/cms/shares",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_share"
+  },
+  {
+    "path": "/api/cms/tickets",
+    "methods": [
+      "GET"
+    ],
+    "name": "ticket_list"
+  },
+  {
+    "path": "/api/cms/tickets",
+    "methods": [
+      "POST"
+    ],
+    "name": "ticket_create"
+  },
+  {
+    "path": "/api/cms/tickets/{ticket_id}/update",
+    "methods": [
+      "POST"
+    ],
+    "name": "ticket_update"
+  },
+  {
+    "path": "/api/cms/vouchers",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_vouchers"
+  },
+  {
+    "path": "/api/cms/vouchers",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_voucher"
+  },
+  {
+    "path": "/api/cms/vouchers/{voucher_id}/approve",
+    "methods": [
+      "POST"
+    ],
+    "name": "approve_voucher"
+  },
+  {
+    "path": "/api/cms/vouchers/{voucher_id}/cancel",
+    "methods": [
+      "POST"
+    ],
+    "name": "cancel_voucher"
+  },
+  {
+    "path": "/api/collection/collect",
+    "methods": [
+      "POST"
+    ],
+    "name": "collect"
+  },
+  {
+    "path": "/api/collection/pending",
+    "methods": [
+      "GET"
+    ],
+    "name": "collection_pending"
+  },
+  {
+    "path": "/api/collection/search-loan",
+    "methods": [
+      "GET"
+    ],
+    "name": "collection_search"
+  },
+  {
+    "path": "/api/customer/accounts",
+    "methods": [
+      "GET"
+    ],
+    "name": "customer_accounts"
+  },
+  {
+    "path": "/api/customer/beneficiaries",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_beneficiaries"
+  },
+  {
+    "path": "/api/customer/beneficiaries",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_beneficiary"
+  },
+  {
+    "path": "/api/customer/beneficiaries/{beneficiary_id}",
+    "methods": [
+      "DELETE"
+    ],
+    "name": "disable_beneficiary"
+  },
+  {
+    "path": "/api/customer/consolidated-statement.pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "customer_statement"
+  },
+  {
+    "path": "/api/customer/loans",
+    "methods": [
+      "GET"
+    ],
+    "name": "customer_loans"
+  },
+  {
+    "path": "/api/customer/loans/{loan_id}/repay",
+    "methods": [
+      "POST"
+    ],
+    "name": "customer_repay"
+  },
+  {
+    "path": "/api/customer/mandates",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_mandate"
+  },
+  {
+    "path": "/api/customer/profile-change",
+    "methods": [
+      "POST"
+    ],
+    "name": "customer_change_request"
+  },
+  {
+    "path": "/api/customer/transfers",
+    "methods": [
+      "GET"
+    ],
+    "name": "list_customer_transfers"
+  },
+  {
+    "path": "/api/customer/transfers",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_customer_transfer"
+  },
+  {
+    "path": "/api/customer/upi/orders",
+    "methods": [
+      "GET"
+    ],
+    "name": "customer_upi_orders"
+  },
+  {
+    "path": "/api/customer/upi/sandbox/orders",
+    "methods": [
+      "POST"
+    ],
+    "name": "create_sandbox_upi_order"
+  },
+  {
+    "path": "/api/health",
+    "methods": [
+      "GET"
+    ],
+    "name": "health"
+  },
+  {
+    "path": "/api/me",
+    "methods": [
+      "GET"
+    ],
+    "name": "me"
+  },
+  {
+    "path": "/api/payments/orders/{order_ref}/status",
+    "methods": [
+      "GET"
+    ],
+    "name": "payment_status"
+  },
+  {
+    "path": "/api/receipts",
+    "methods": [
+      "GET"
+    ],
+    "name": "receipts"
+  },
+  {
+    "path": "/api/receipts/{receipt_id}.pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "receipt_pdf"
+  },
+  {
+    "path": "/api/superadmin/audit/all",
+    "methods": [
+      "GET"
+    ],
+    "name": "superadmin_all_branch_audit"
+  },
+  {
+    "path": "/api/superadmin/audit/all/report.pdf",
+    "methods": [
+      "GET"
+    ],
+    "name": "superadmin_all_branch_audit_report"
+  },
+  {
+    "path": "/api/superadmin/connectors",
+    "methods": [
+      "GET"
+    ],
+    "name": "connector_list"
+  },
+  {
+    "path": "/api/superadmin/system-summary",
+    "methods": [
+      "GET"
+    ],
+    "name": "superadmin_summary"
+  }
+]

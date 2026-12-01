@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__);require $root.'/src/bootstrap.php';
+use Jayalakshmi\Core\{Database,Env};use Jayalakshmi\Domain\BankAdapterRegistry;
+$errors=[];$warnings=[];
+if(version_compare(PHP_VERSION,'8.2.0','<'))$errors[]='PHP 8.2+ required';
+foreach(['pdo_mysql','openssl','json'] as $ext)if(!extension_loaded($ext))$errors[]="Missing extension $ext";
+$secret=Env::get('APP_SECRET','')??'';if(strlen($secret)<32||str_contains($secret,'REPLACE_WITH'))$errors[]='APP_SECRET must be a strong production secret';
+$key=Env::get('INTERNAL_PROVIDER_KEY','')??'';if(strlen($key)<32||str_contains($key,'REPLACE_WITH'))$errors[]='INTERNAL_PROVIDER_KEY must be a strong secret';
+if(Env::get('APP_ENV','production')!=='production')$warnings[]='APP_ENV is not production';
+if(!Env::bool('FORCE_HTTPS',false))$errors[]='FORCE_HTTPS must be true for production';
+$cors=Env::get('CORS_ALLOWED_ORIGINS','')??'';if($cors===''||str_contains($cors,'*'))$errors[]='CORS_ALLOWED_ORIGINS must be explicit and cannot use wildcard';
+$requiredOrigins=['https://superadmin2.jlkcbank.in','https://admin2.jlkcbank.in','https://customer2.jlkcbank.in','https://collectables2.jlkcbank.in','https://corestatus.jlkcbank.in'];foreach($requiredOrigins as $o)if(!in_array($o,array_map('trim',explode(',',$cors)),true))$errors[]='Missing required CORS origin: '.$o;
+try{$db=Database::fromEnv();$tables=$db->fetchOne("SELECT COUNT(*) c FROM information_schema.tables WHERE table_schema=DATABASE()");if((int)($tables['c']??0)<91)$errors[]='Database schema appears incomplete (expected at least 91 CBS tables)';$requiredTables=['field_visits','customer_security_settings','customer_otp_challenges','notification_queue','collection_routes','collection_route_stops','collection_acknowledgements','collection_agent_eod','member_virtual_accounts','merchant_qr_orders','transaction_reversal_requests','integration_events','certification_cases','privacy_consents','legal_policy_documents'];foreach($requiredTables as $t){$q=$db->fetchOne("SELECT COUNT(*) c FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name=?",[$t]);if((int)($q['c']??0)!==1)$errors[]='Required table missing: '.$t;}$gl=$db->fetchOne("SELECT COUNT(*) c FROM gl_accounts");if((int)($gl['c']??0)<9)$errors[]='GL seed appears incomplete';$priv=$db->fetchAll("SELECT username,role,mfa_enabled FROM users WHERE active=1 AND role IN ('SUPER_ADMIN','ADMIN','CHECKER','AUDITOR')");foreach($priv as $u)if(!(bool)$u['mfa_enabled'])$errors[]='Privileged MFA not enabled: '.$u['username'].' ('.$u['role'].')';}catch(Throwable $e){$errors[]='Database connection/schema check failed: '.$e->getMessage();}
+$logic=json_decode((string)file_get_contents($root.'/config/service_logic_452.json'),true);$matrix=json_decode((string)file_get_contents($root.'/config/service_implementation_matrix.json'),true);if(!is_array($logic)||count($logic)!==452)$errors[]='452 service logic catalogue is incomplete';if(!is_array($matrix)||count($matrix)!==452)$errors[]='452 service implementation matrix is incomplete';
+if(Env::bool('ENABLE_REAL_BANK_RAILS',false)){try{$a=BankAdapterRegistry::active();if(!$a->ready())$errors[]='Real bank rails enabled but configured adapter is not ready';}catch(Throwable $e){$errors[]='Bank adapter load failed: '.$e->getMessage();}}
+foreach([$root.'/storage/logs',$root.'/storage/cache'] as $d)if(!is_dir($d)||!is_writable($d))$errors[]="Storage path not writable: $d";
+foreach($warnings as $w)echo "WARN: $w\n";foreach($errors as $e)echo "FAIL: $e\n";if($errors){echo "PREFLIGHT: FAIL\n";exit(1);}echo "PREFLIGHT: PASS\n";

@@ -1,0 +1,1 @@
+Extract the ZIP. Stop the old PHP server. Start MySQL in XAMPP, then double-click START_CBS_WINDOWS.bat. Open http://127.0.0.1:8086/. Use the existing staging database and follow R4_MERGE_SETUP.md. Keep the archive private.

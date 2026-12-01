@@ -1,0 +1,4 @@
+Service: Central CBS PHP API / Core Banking Engine
+Public URL: https://centralcore.jlkcbank.in/
+Document root: public/
+Required: PHP 8.2+, pdo_mysql, openssl, json, MySQL/MariaDB, HTTPS

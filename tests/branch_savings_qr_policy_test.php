@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/src/bootstrap.php';
+use Jayalakshmi\Domain\{BranchSavingsQrPolicy as P,BranchSavingsQrPoster as Poster};
+use Jayalakshmi\Core\HttpException;
+$passed=0;
+function chk(bool $ok,string $msg): void {global $passed;if(!$ok)throw new RuntimeException('FAIL: '.$msg);$passed++;}
+function reject(callable $fn,string $msg): void {try{$fn();}catch(HttpException){chk(true,$msg);return;}throw new RuntimeException('Expected reject: '.$msg);}
+chk(P::savings('SAVINGS'),'Savings accepted');
+chk(P::savings('SAVING'),'SAVING accepted');
+chk(!P::savings('CURRENT'),'Current excluded');
+chk(!P::savings('CD'),'CD excluded');
+chk(!P::savings('LOAN'),'Loan excluded');
+chk(P::validVpa('branch123@icici'),'bank VPA accepted');
+chk(!P::validVpa('https://evil.example'),'non-VPA rejected');
+chk(P::amountPaise('100.05')===10005,'exact paise');
+chk(P::amountPaise('1')===100,'rupee conversion');
+chk(P::amountPaise('0.01')===1,'min paise');
+reject(fn()=>P::amountPaise('1.999'),'3 decimal rejected');
+reject(fn()=>P::amountPaise('-1'),'negative rejected');
+reject(fn()=>P::amountPaise('1e6'),'scientific notation rejected');
+reject(fn()=>P::amountPaise('0'),'zero rejected');
+reject(fn()=>P::vpaFromOfficialPayload('http://example.com'),'non UPI rejected');
+reject(fn()=>P::customerPayload('upi://pay?pa=b@bank&pn=Demo&am=100','JLKS0123456789ABCDEF'),'fixed amount QR rejected');
+reject(fn()=>P::customerPayload('upi://pay?pa=b@bank&pn=Demo&tr=FIXED','JLKS0123456789ABCDEF'),'fixed transaction QR rejected');
+$base='upi://pay?pa=realbranch@icici&pn=Jayalakshmi%20Society&mc=1234';
+$token='JLKS0123456789ABCDEF';
+$uri=P::customerPayload($base,$token);
+parse_str((string)parse_url($uri,PHP_URL_QUERY),$params);
+chk(($params['pa']??'')==='realbranch@icici','branch receiving VPA unchanged');
+chk(($params['tn']??'')===$token,'unique account reference placed in note');
+chk(!isset($params['tr'])&&!isset($params['am']),'no fixed transaction ID/amount');
+chk(P::senderMatches('VM-ICICIB','ICICIB'),'bank SMS header prefix');
+chk(!P::senderMatches('VM-PAYTM','ICICIB'),'wrong bank SMS header refused');
+$msg='Rs. 123.45 credited via UPI Ref: 123456789012 for JLKS0123456789ABCDEF';
+$p=P::parseSms($msg);
+chk($p['amount_paise']===12345,'sms amount parsed');
+chk($p['utr']==='123456789012','sms UTR parsed');
+chk($p['customer_reference']===$token,'sms customer token parsed');
+$svg=Poster::svg($uri,'ZJMACS1234567890','Vijayawada Test',dirname(__DIR__).'/branding/jayalakshmi-official-seal.png');
+chk(str_contains($svg,'JAYALAKSHMI MUTUALLY AIDED'),'poster branded');
+chk(str_contains($svg,'PhonePe')&&str_contains($svg,'Paytm')&&str_contains($svg,'BHIM'),'UPI app labels');
+chk(str_contains($svg,'x="80" y="260"'),'embedded scannable SVG QR');
+chk(str_contains($svg,'data:image/png;base64,'),'poster embeds official logo');
+chk(!str_contains($svg,'realbranch@icici'),'payee URI not exposed as visible poster text');
+echo "Branch Savings QR policy/poster: {$passed} assertions passed.\n";

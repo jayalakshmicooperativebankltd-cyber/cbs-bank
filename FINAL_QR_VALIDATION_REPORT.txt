@@ -1,0 +1,22 @@
+JAYALAKSHMI CBS V7 - QR SERVICE FINAL VALIDATION
+
+PHP_LINT_ALL=PASS
+JS_SYNTAX_ALL=PASS
+
+RESULT: 28 passed, 0 failed
+
+QR_SCAN_OK=YES
+PAYLOAD_LENGTH=167
+
+High-version embedded QR matrix cross-check:
+LEN=300 VERSION=13 MATRIX_DIFF=0 CODEWORDS_MATCH=True
+LEN=800 VERSION=23 MATRIX_DIFF=0 CODEWORDS_MATCH=True
+LEN=1500 VERSION=32 MATRIX_DIFF=0 CODEWORDS_MATCH=True
+LEN=2300 VERSION=40 MATRIX_DIFF=0 CODEWORDS_MATCH=True
+
+Database preflight in this build environment:
+PDO_MYSQL=UNAVAILABLE_HERE
+ACTION=Run php bin/migrate_qr_service_v7.php and php bin/preflight_qr_service_v7.php on the staging/live PHP server with pdo_mysql before launch.
+
+Live bank note:
+Production QR activation requires the official bank/PSP adapter, credentials, signature verification, provider reference and UAT. PENDING_BANK profiles are not treated as active collection QRs.

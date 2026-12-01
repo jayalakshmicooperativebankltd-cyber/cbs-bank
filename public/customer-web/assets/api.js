@@ -1,0 +1,35 @@
+'use strict';
+const API_BASE=(document.querySelector('meta[name="cbs-api-base"]')?.content||'https://centralcore.jlkcbank.in').replace(/\/$/,'');
+const TOKEN_KEY='cbs_access_token';
+function token(){return sessionStorage.getItem(TOKEN_KEY)||''}
+function apiUrl(path){return (API_BASE||'')+path}
+async function api(path,opt={}){
+  const h=new Headers(opt.headers||{});
+  h.set('Accept','application/json');
+  if(opt.body && !(opt.body instanceof FormData))h.set('Content-Type','application/json');
+  if(token())h.set('Authorization','Bearer '+token());
+  const r=await fetch(apiUrl(path),{...opt,headers:h,cache:'no-store',credentials:'omit',mode:'cors'});
+  let data=null;const ct=r.headers.get('content-type')||'';
+  if(ct.includes('application/json'))data=await r.json();else data=await r.text();
+  if(!r.ok){const msg=(data&&data.detail)||(data&&data.error)||data||('HTTP '+r.status);if(r.status===401){sessionStorage.removeItem(TOKEN_KEY)}throw new Error(String(msg))}
+  return data;
+}
+async function apiBlob(path){const h=new Headers();if(token())h.set('Authorization','Bearer '+token());const r=await fetch(apiUrl(path),{headers:h,cache:'no-store',credentials:'omit',mode:'cors'});if(!r.ok){let x;try{x=await r.json()}catch{x=await r.text()}throw new Error(x?.detail||x?.error||x||('HTTP '+r.status))}return r.blob()}
+async function login(cif,password){sessionStorage.removeItem(TOKEN_KEY);let d=await api('/api/auth/login',{method:'POST',body:JSON.stringify({cif,password})});if(d.mfa_required){const code=window.prompt('Enter the 6-digit Authenticator code');if(!code)throw new Error('Authenticator code required');d=await api('/api/auth/mfa/verify',{method:'POST',body:JSON.stringify({challenge_token:d.challenge_token,code:code.trim()})})}sessionStorage.setItem(TOKEN_KEY,d.access_token);return d.user}
+async function me(){return api('/api/me')}
+function logout(){sessionStorage.removeItem(TOKEN_KEY);location.reload()}
+function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function money(v){const n=Number(v||0);return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n)}
+function qs(s,p=document){return p.querySelector(s)}function qsa(s,p=document){return [...p.querySelectorAll(s)]}
+function toast(msg){let t=qs('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.add('hidden'),3500)}
+function statusBadge(s){s=String(s||'');const c=/SUCCESS|PASS|ACTIVE|MATCHED|RECONCILED|COMPLETED|VERIFIED|CLOSED|APPROVED/.test(s)?'ok':/FAILED|REJECT|BLOCK|ERROR|INACTIVE/.test(s)?'bad':'warn';return `<span class="badge ${c}">${esc(s)}</span>`}
+async function downloadProtected(path,name){const blob=await apiBlob(path);const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+async function boot(allowed,onReady){if(!token()){showLogin();return}try{const u=await me();if(!allowed.includes(u.role)&&u.role!=='SUPER_ADMIN')throw new Error('This account is not permitted for this portal');showApp(u);await onReady(u)}catch(e){sessionStorage.removeItem(TOKEN_KEY);showLogin();const le=qs('#login-error');if(le)le.textContent=e.message}}
+function showLogin(){qs('#login-view')?.classList.remove('hidden');qs('#app-view')?.classList.add('hidden')}
+function showApp(u){qs('#login-view')?.classList.add('hidden');qs('#app-view')?.classList.remove('hidden');qsa('[data-user]').forEach(x=>x.textContent=u.display_name||u.username);qsa('[data-role]').forEach(x=>x.textContent=u.role)}
+function wireLogin(allowed,onReady){qs('#login-form')?.addEventListener('submit',async e=>{e.preventDefault();const err=qs('#login-error');if(err)err.textContent='';try{const id=(qs('#cif')||qs('#username')).value.trim();const u=await login(id,qs('#password').value);if(!allowed.includes(u.role)&&u.role!=='SUPER_ADMIN'){sessionStorage.removeItem(TOKEN_KEY);if(err)err.textContent='This account is not permitted for this portal';return}showApp(u);await onReady(u)}catch(ex){if(err)err.textContent=ex.message}})}
+function wireLogout(){qsa('[data-action="logout"]').forEach(b=>b.addEventListener('click',logout))}
+function showPanel(name){qsa('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==name));qsa('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));qsa('[data-nav-group]').forEach(g=>{const on=!!g.querySelector('[data-nav="'+name+'"]');const t=g.querySelector('[data-nav-toggle]');if(t)t.classList.toggle('active',on)});if(name)history.replaceState(null,'','#'+encodeURIComponent(name))}
+function wirePanels(defaultName){qsa('[data-nav]').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.nav)));const h=decodeURIComponent((location.hash||'').replace(/^#/,''));const names=qsa('[data-panel]').map(p=>p.dataset.panel);showPanel(names.includes(h)?h:defaultName)}
+function uuid(){return globalThis.crypto?.randomUUID?crypto.randomUUID():(Date.now().toString(36)+'-'+Math.random().toString(36).slice(2))}
+document.addEventListener('DOMContentLoaded',wireLogout);

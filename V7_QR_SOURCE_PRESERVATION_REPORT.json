@@ -1,0 +1,40 @@
+{
+  "source_zip": "JAYALAKSHMI_CBS_V7_FINAL_ACCOUNTING_LOAN_GOLD_RD_FD_ONE_MASTER.zip",
+  "source_file_count": 180,
+  "final_file_count_before_manifest_refresh": 191,
+  "removed_files": [],
+  "added_files": [
+    "FINAL_QR_VALIDATION_REPORT.txt",
+    "INSTALL_QR_SERVICE_V7_COPY_PASTE.md",
+    "QUICK_START_TELUGU_QR_V7.md",
+    "V7_QR_SOURCE_PRESERVATION_REPORT.json",
+    "bin/migrate_qr_service_v7.php",
+    "bin/preflight_qr_service_v7.php",
+    "bin/qr_service_job.php",
+    "database/qr_service_v7.sql",
+    "src/Core/QrSvg.php",
+    "src/Domain/QrPolicy.php",
+    "src/Domain/QrService.php"
+  ],
+  "modified_files": [
+    "database.sql",
+    "database/schema.sql",
+    "public/android-customer/assets/app.js",
+    "public/android-customer/index.php",
+    "public/branch-admin/assets/app.js",
+    "public/branch-admin/index.php",
+    "public/customer-web/assets/app.js",
+    "public/customer-web/index.php",
+    "public/ios-customer/assets/app.js",
+    "public/ios-customer/index.php",
+    "public/super-admin/assets/app.js",
+    "public/super-admin/index.php",
+    "src/Domain/LoanService.php",
+    "src/Domain/ProductSubaccounts.php",
+    "src/Domain/SandboxBankAdapter.php",
+    "src/Http/Api.php",
+    "tests/run.php"
+  ],
+  "unchanged_file_count": 163,
+  "status": "PASS_NO_SOURCE_FILES_REMOVED"
+}

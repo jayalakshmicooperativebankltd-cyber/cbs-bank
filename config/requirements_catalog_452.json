@@ -1,0 +1,1810 @@
+{
+  "auth.login": {
+    "name": "Login",
+    "enabled": true
+  },
+  "auth.otp": {
+    "name": "OTP Verification",
+    "enabled": true
+  },
+  "auth.password": {
+    "name": "Change Password",
+    "enabled": true
+  },
+  "auth.device": {
+    "name": "Device Binding / Session",
+    "enabled": true
+  },
+  "dashboard": {
+    "name": "Dashboard & Alerts",
+    "enabled": true
+  },
+  "branch.master": {
+    "name": "Branch Master",
+    "enabled": true
+  },
+  "region.master": {
+    "name": "Region Master",
+    "enabled": true
+  },
+  "zone.master": {
+    "name": "Zone Master",
+    "enabled": true
+  },
+  "user.master": {
+    "name": "User / Operator Master",
+    "enabled": true
+  },
+  "roles.permissions": {
+    "name": "Role & Permission Matrix",
+    "enabled": true
+  },
+  "customer.master": {
+    "name": "Customer Master / CIF",
+    "enabled": true
+  },
+  "kyc.review": {
+    "name": "KYC Review",
+    "enabled": true
+  },
+  "aml.monitoring": {
+    "name": "AML / Risk Monitoring",
+    "enabled": true
+  },
+  "account.manage": {
+    "name": "Account Management",
+    "enabled": true
+  },
+  "account.inquiry": {
+    "name": "Account Inquiry",
+    "enabled": true
+  },
+  "account.savings": {
+    "name": "Savings Account",
+    "enabled": true
+  },
+  "account.current": {
+    "name": "Current Account",
+    "enabled": true
+  },
+  "account.statement": {
+    "name": "Statement & Download",
+    "enabled": true
+  },
+  "cash.deposit": {
+    "name": "Cash Deposit",
+    "enabled": true
+  },
+  "cash.withdrawal": {
+    "name": "Cash Withdrawal",
+    "enabled": true
+  },
+  "transfer.internal": {
+    "name": "Internal Transfer",
+    "enabled": true
+  },
+  "transfer.beneficiary": {
+    "name": "Beneficiary Management",
+    "enabled": true
+  },
+  "transfer.rails": {
+    "name": "IMPS / NEFT / RTGS",
+    "enabled": true
+  },
+  "transfer.bulk": {
+    "name": "Bulk Payment",
+    "enabled": true
+  },
+  "transaction.contra": {
+    "name": "Contra Entry",
+    "enabled": true
+  },
+  "transaction.status": {
+    "name": "Transaction Status & Receipt",
+    "enabled": true
+  },
+  "transaction.reversal": {
+    "name": "Reversal / Refund",
+    "enabled": true
+  },
+  "transaction.exception": {
+    "name": "Exception Queue",
+    "enabled": true
+  },
+  "transaction.engine": {
+    "name": "Transaction Engine",
+    "enabled": true
+  },
+  "maker.checker": {
+    "name": "Maker-Checker Queue",
+    "enabled": true
+  },
+  "entry.approval": {
+    "name": "Entry Approval",
+    "enabled": true
+  },
+  "freeze.lien": {
+    "name": "Freeze / Lien / Limits",
+    "enabled": true
+  },
+  "ledger.gl": {
+    "name": "General Ledger",
+    "enabled": true
+  },
+  "ledger.trial": {
+    "name": "Trial Balance",
+    "enabled": true
+  },
+  "reconciliation": {
+    "name": "Reconciliation",
+    "enabled": true
+  },
+  "audit.singlebranch": {
+    "name": "Single Branch Audit",
+    "enabled": true
+  },
+  "audit.allbranches": {
+    "name": "All Branches Consolidated Audit",
+    "enabled": true
+  },
+  "audit.compare": {
+    "name": "Branch Comparison Audit",
+    "enabled": true
+  },
+  "audit.operator": {
+    "name": "User / Operator Audit",
+    "enabled": true
+  },
+  "audit.transaction": {
+    "name": "Transaction Audit",
+    "enabled": true
+  },
+  "audit.collection": {
+    "name": "Collection Audit",
+    "enabled": true
+  },
+  "audit.makerchecker": {
+    "name": "Maker-Checker Audit",
+    "enabled": true
+  },
+  "audit.gl": {
+    "name": "GL Audit",
+    "enabled": true
+  },
+  "audit.passbook": {
+    "name": "Passbook Print Audit",
+    "enabled": true
+  },
+  "audit.exceptions": {
+    "name": "Audit Exceptions",
+    "enabled": true
+  },
+  "audit.export": {
+    "name": "Audit Report Export",
+    "enabled": true
+  },
+  "deposit.master": {
+    "name": "Deposit Master",
+    "enabled": true
+  },
+  "deposit.fd": {
+    "name": "Fixed Deposit (FD)",
+    "enabled": true
+  },
+  "deposit.rd": {
+    "name": "Recurring Deposit (RD)",
+    "enabled": true
+  },
+  "deposit.rate": {
+    "name": "ROI / Interest Rate Rules",
+    "enabled": true
+  },
+  "deposit.charge": {
+    "name": "FD / RD Charge Rules",
+    "enabled": true
+  },
+  "loan.admin": {
+    "name": "Loan Administration",
+    "enabled": true
+  },
+  "loan.dues": {
+    "name": "Loan Dues",
+    "enabled": true
+  },
+  "loan.schedule": {
+    "name": "Repayment Schedule",
+    "enabled": true
+  },
+  "loan.pastdue": {
+    "name": "Loan Past Due",
+    "enabled": true
+  },
+  "loan.overdue": {
+    "name": "Loan Overdue",
+    "enabled": true
+  },
+  "loan.report": {
+    "name": "Loan Report",
+    "enabled": true
+  },
+  "loan.collection": {
+    "name": "Loan Collection",
+    "enabled": true
+  },
+  "cheque.book": {
+    "name": "Cheque Book Control",
+    "enabled": true
+  },
+  "cheque.clear": {
+    "name": "Cheque Clearing",
+    "enabled": true
+  },
+  "cheque.stop": {
+    "name": "Stop Cheque",
+    "enabled": true
+  },
+  "passbook.issue": {
+    "name": "Issue Passbook",
+    "enabled": true
+  },
+  "passbook.reprint": {
+    "name": "Reprint Passbook",
+    "enabled": true
+  },
+  "passbook.align": {
+    "name": "Passbook Page Alignment",
+    "enabled": true
+  },
+  "passbook.lasttxn": {
+    "name": "Last Printed Transaction",
+    "enabled": true
+  },
+  "passbook.duplicate": {
+    "name": "Duplicate Passbook",
+    "enabled": true
+  },
+  "collection.routes": {
+    "name": "Assigned Routes",
+    "enabled": true
+  },
+  "collection.search": {
+    "name": "Customer / Due Search",
+    "enabled": true
+  },
+  "collection.entry": {
+    "name": "Collection Entry",
+    "enabled": true
+  },
+  "collection.mode": {
+    "name": "Collection Mode / Reference",
+    "enabled": true
+  },
+  "collection.ack": {
+    "name": "Customer Acknowledgement",
+    "enabled": true
+  },
+  "collection.offline": {
+    "name": "Offline Queue",
+    "enabled": true
+  },
+  "collection.sync": {
+    "name": "Sync Status",
+    "enabled": true
+  },
+  "collection.approve": {
+    "name": "Approve Collection",
+    "enabled": true
+  },
+  "collection.summary": {
+    "name": "Collection Summary",
+    "enabled": true
+  },
+  "collection.receipt": {
+    "name": "Receipt + Agent EOD",
+    "enabled": true
+  },
+  "receipt.pdf": {
+    "name": "PDF Receipt",
+    "enabled": true
+  },
+  "receipt.sms": {
+    "name": "SMS Receipt",
+    "enabled": true
+  },
+  "receipt.email": {
+    "name": "Email Receipt",
+    "enabled": true
+  },
+  "receipt.whatsapp": {
+    "name": "WhatsApp Receipt",
+    "enabled": true
+  },
+  "receipt.thermal": {
+    "name": "Bluetooth / Thermal Print",
+    "enabled": true
+  },
+  "member.profile": {
+    "name": "Membership Profile",
+    "enabled": true
+  },
+  "member.share": {
+    "name": "Share Ledger",
+    "enabled": true
+  },
+  "member.docs": {
+    "name": "Documents & Requests",
+    "enabled": true
+  },
+  "merchant.kyc": {
+    "name": "Merchant KYC & Account Mapping",
+    "enabled": true
+  },
+  "merchant.staticqr": {
+    "name": "Static QR",
+    "enabled": true
+  },
+  "merchant.dynamicqr": {
+    "name": "Dynamic QR",
+    "enabled": true
+  },
+  "merchant.status": {
+    "name": "QR Payment Status",
+    "enabled": true
+  },
+  "merchant.settlement": {
+    "name": "Merchant Settlements",
+    "enabled": true
+  },
+  "merchant.dispute": {
+    "name": "Merchant Disputes",
+    "enabled": true
+  },
+  "merchant.report": {
+    "name": "Merchant Reports",
+    "enabled": true
+  },
+  "commission.master": {
+    "name": "Commission Master",
+    "enabled": true
+  },
+  "rank.master": {
+    "name": "Rank Master",
+    "enabled": true
+  },
+  "bank.master": {
+    "name": "Bank Master",
+    "enabled": true
+  },
+  "promotion.master": {
+    "name": "Promotion Master",
+    "enabled": true
+  },
+  "fee.admission": {
+    "name": "Admission Fee Master",
+    "enabled": true
+  },
+  "fee.share": {
+    "name": "Share Fee Master",
+    "enabled": true
+  },
+  "fee.payment": {
+    "name": "Payment Charge Master",
+    "enabled": true
+  },
+  "product.catalog": {
+    "name": "Product Catalog",
+    "enabled": true
+  },
+  "product.eligibility": {
+    "name": "Eligibility Rules",
+    "enabled": true
+  },
+  "product.approval": {
+    "name": "Product Draft / Approve / Publish",
+    "enabled": true
+  },
+  "communication.templates": {
+    "name": "Notification Templates",
+    "enabled": true
+  },
+  "communication.queue": {
+    "name": "SMS / Email / Push Queue",
+    "enabled": true
+  },
+  "communication.retry": {
+    "name": "Delivery / Retry",
+    "enabled": true
+  },
+  "support.ticket": {
+    "name": "Support Ticket System",
+    "enabled": true
+  },
+  "complaint.tracking": {
+    "name": "Complaints & Tracking",
+    "enabled": true
+  },
+  "sla.tracking": {
+    "name": "Grievance & SLA",
+    "enabled": true
+  },
+  "api.catalog": {
+    "name": "API Connector Catalog",
+    "enabled": true
+  },
+  "api.sandbox": {
+    "name": "Sandbox Configuration",
+    "enabled": true
+  },
+  "api.trace": {
+    "name": "Request / Response Trace",
+    "enabled": true
+  },
+  "api.webhook": {
+    "name": "Webhook Verification",
+    "enabled": true
+  },
+  "api.health": {
+    "name": "API Health / Latency",
+    "enabled": true
+  },
+  "api.cert": {
+    "name": "Certification Cases",
+    "enabled": true
+  },
+  "api.production": {
+    "name": "Production Enable",
+    "enabled": true
+  },
+  "security.auditlog": {
+    "name": "Immutable Audit Log",
+    "enabled": true
+  },
+  "security.vapt": {
+    "name": "VAPT Findings",
+    "enabled": true
+  },
+  "dr.backup": {
+    "name": "DR / Backup Drill",
+    "enabled": true
+  },
+  "readiness.uat": {
+    "name": "UAT Evidence",
+    "enabled": true
+  },
+  "readiness.approval": {
+    "name": "Go-Live Approval Matrix",
+    "enabled": true
+  },
+  "readiness.rollback": {
+    "name": "Release / Rollback",
+    "enabled": true
+  },
+  "legal.library": {
+    "name": "Legal Library",
+    "enabled": true
+  },
+  "legal.privacy": {
+    "name": "Privacy & Consent",
+    "enabled": true
+  },
+  "legal.retention": {
+    "name": "Retention / Disposal",
+    "enabled": true
+  },
+  "eod.close": {
+    "name": "Close Day / EOD",
+    "enabled": true
+  },
+  "pos.import": {
+    "name": "Import Data From Device",
+    "enabled": true
+  },
+  "pos.export": {
+    "name": "Export Data To Device",
+    "enabled": true
+  },
+  "pos.sync": {
+    "name": "POS Device Sync",
+    "enabled": true
+  },
+  "advisor.area": {
+    "name": "Advisor Area",
+    "enabled": true
+  },
+  "report.team": {
+    "name": "Team Detail",
+    "enabled": true
+  },
+  "report.mis": {
+    "name": "MIS Report",
+    "enabled": true
+  },
+  "report.business": {
+    "name": "Business Detail",
+    "enabled": true
+  },
+  "report.savings": {
+    "name": "Savings Account Report",
+    "enabled": true
+  },
+  "branch.settings": {
+    "name": "Branch Settings / Limits",
+    "enabled": true
+  },
+  "staff.teller": {
+    "name": "Branch Teller / Desktop Operations",
+    "enabled": true
+  },
+  "member.master": {
+    "name": "Member Master / Membership Approval",
+    "enabled": true
+  },
+  "member.admission": {
+    "name": "Admission / Share Fee Processing",
+    "enabled": true
+  },
+  "member.nominee": {
+    "name": "Member Nominee Management",
+    "enabled": true
+  },
+  "merchant.master": {
+    "name": "Merchant Master",
+    "enabled": true
+  },
+  "collection.agent": {
+    "name": "Collection Agent Master",
+    "enabled": true
+  },
+  "account.open": {
+    "name": "Account Opening / Approval",
+    "enabled": true
+  },
+  "account.close": {
+    "name": "Account Closure",
+    "enabled": true
+  },
+  "account.dormancy": {
+    "name": "Dormant / Inoperative Account Control",
+    "enabled": true
+  },
+  "deposit.maturity": {
+    "name": "FD/RD Maturity / Renewal / Premature Closure",
+    "enabled": true
+  },
+  "loan.application": {
+    "name": "Loan Application",
+    "enabled": true
+  },
+  "loan.eligibility": {
+    "name": "Loan Eligibility / Risk Check",
+    "enabled": true
+  },
+  "loan.verification": {
+    "name": "Loan Field Verification",
+    "enabled": true
+  },
+  "loan.disbursement": {
+    "name": "Loan Disbursement Authorization",
+    "enabled": true
+  },
+  "loan.restructure": {
+    "name": "Loan Reschedule / Restructure",
+    "enabled": true
+  },
+  "loan.closure": {
+    "name": "Loan Closure / NOC",
+    "enabled": true
+  },
+  "cheque.return": {
+    "name": "Cheque Return / Bounce",
+    "enabled": true
+  },
+  "transfer.upi": {
+    "name": "UPI / QR Payment Rail",
+    "enabled": true
+  },
+  "transaction.idempotency": {
+    "name": "Duplicate Transaction / Idempotency Control",
+    "enabled": true
+  },
+  "ledger.coa": {
+    "name": "Chart of Accounts",
+    "enabled": true
+  },
+  "settlement.monitor": {
+    "name": "Settlement Monitoring",
+    "enabled": true
+  },
+  "product.rate": {
+    "name": "Product Rate Versions",
+    "enabled": true
+  },
+  "product.charge": {
+    "name": "Product Charge Rules",
+    "enabled": true
+  },
+  "communication.consent": {
+    "name": "Communication Consent",
+    "enabled": true
+  },
+  "communication.test": {
+    "name": "Notification Test Send",
+    "enabled": true
+  },
+  "api.bank": {
+    "name": "Bank API / Host-to-Host",
+    "enabled": true
+  },
+  "api.kyc": {
+    "name": "KYC API Connector",
+    "enabled": true
+  },
+  "api.otp": {
+    "name": "OTP Provider Connector",
+    "enabled": true
+  },
+  "api.sms": {
+    "name": "SMS / Email Provider Connector",
+    "enabled": true
+  },
+  "api.qr": {
+    "name": "QR / Payment Connector",
+    "enabled": true
+  },
+  "security.secrets": {
+    "name": "Secrets / Certificate / Key Management",
+    "enabled": true
+  },
+  "security.alerts": {
+    "name": "Security / Suspicious Login Alerts",
+    "enabled": true
+  },
+  "eod.reopen": {
+    "name": "EOD Exception / Reopen Control",
+    "enabled": true
+  },
+  "report.deposit": {
+    "name": "Deposit Report",
+    "enabled": true
+  },
+  "report.collection": {
+    "name": "Collection Report",
+    "enabled": true
+  },
+  "report.daily": {
+    "name": "Daily / EOD Report",
+    "enabled": true
+  },
+  "report.branch": {
+    "name": "Branch Performance Report",
+    "enabled": true
+  },
+  "legal.grievance": {
+    "name": "Grievance Policy / Escalation",
+    "enabled": true
+  },
+  "balance.minimum.rule": {
+    "name": "Minimum Balance / AMB Rule Master",
+    "enabled": true
+  },
+  "charge.master": {
+    "name": "All Service Charges Master",
+    "enabled": true
+  },
+  "charge.minimum.balance": {
+    "name": "Minimum Balance Non-Maintenance Charge",
+    "enabled": true
+  },
+  "charge.sms": {
+    "name": "SMS Charge Master",
+    "enabled": true
+  },
+  "charge.account.maintenance": {
+    "name": "Account Maintenance Charge",
+    "enabled": true
+  },
+  "charge.cheque": {
+    "name": "Cheque / Cheque Book Charges",
+    "enabled": true
+  },
+  "charge.passbook": {
+    "name": "Passbook / Duplicate Passbook Charges",
+    "enabled": true
+  },
+  "charge.transfer": {
+    "name": "IMPS / NEFT / RTGS / UPI Charges",
+    "enabled": true
+  },
+  "charge.schedule": {
+    "name": "Periodic Charge Schedule / Monthly Auto-Debit",
+    "enabled": true
+  },
+  "charge.preview": {
+    "name": "Charge & GST Preview / Simulation",
+    "enabled": true
+  },
+  "charge.posting": {
+    "name": "Automatic Charge Posting",
+    "enabled": true
+  },
+  "charge.history": {
+    "name": "Customer Charges & Tax History",
+    "enabled": true
+  },
+  "charge.exemption": {
+    "name": "Charge Waiver / Exemption Rules",
+    "enabled": true
+  },
+  "charge.failed": {
+    "name": "Failed / Insufficient Balance Charge Queue",
+    "enabled": true
+  },
+  "charge.reversal": {
+    "name": "Charge Reversal / Refund",
+    "enabled": true
+  },
+  "tax.gst": {
+    "name": "GST / Tax Rule Master",
+    "enabled": true
+  },
+  "tax.invoice": {
+    "name": "Charge Tax Invoice / Reference",
+    "enabled": true
+  },
+  "notification.charge.debit": {
+    "name": "Charge Debit SMS / Push Notification",
+    "enabled": true
+  },
+  "notification.low.balance": {
+    "name": "Minimum Balance Warning Alert",
+    "enabled": true
+  },
+  "audit.charges": {
+    "name": "Charges & GST Audit",
+    "enabled": true
+  },
+  "receipt.engine": {
+    "name": "Universal Payment Receipt Engine",
+    "enabled": true
+  },
+  "receipt.pdf.download": {
+    "name": "PDF Receipt Auto-Generate / Download",
+    "enabled": true
+  },
+  "receipt.template.master": {
+    "name": "Receipt Template / Header Master",
+    "enabled": true
+  },
+  "receipt.logo.master": {
+    "name": "Receipt Logo / Branding Master",
+    "enabled": true
+  },
+  "receipt.numbering": {
+    "name": "Receipt Number / Sequence Master",
+    "enabled": true
+  },
+  "receipt.transaction.map": {
+    "name": "Receipt Service / Transaction Mapping",
+    "enabled": true
+  },
+  "receipt.search": {
+    "name": "Receipt Search / Filter / Reprint",
+    "enabled": true
+  },
+  "receipt.verify": {
+    "name": "Receipt Verification / QR / Hash",
+    "enabled": true
+  },
+  "receipt.audit": {
+    "name": "Receipt Generation / Reprint Audit",
+    "enabled": true
+  },
+  "receipt.delivery": {
+    "name": "Receipt PDF / SMS / Email Delivery Status",
+    "enabled": true
+  },
+  "security.admin.mfa": {
+    "name": "Admin MFA / Step-Up Authentication",
+    "enabled": true
+  },
+  "security.ip.policy": {
+    "name": "Admin IP / Network Access Policy",
+    "enabled": true
+  },
+  "security.session": {
+    "name": "Admin Session Timeout / Concurrent Session Control",
+    "enabled": true
+  },
+  "security.rate.limit": {
+    "name": "Login / API Rate Limit & Lockout",
+    "enabled": true
+  },
+  "security.csp": {
+    "name": "Web Security Headers / CSP / HSTS",
+    "enabled": true
+  },
+  "security.csrf": {
+    "name": "CSRF / Origin Protection",
+    "enabled": true
+  },
+  "security.input": {
+    "name": "Input Validation / Injection Protection",
+    "enabled": true
+  },
+  "security.upload": {
+    "name": "Secure File Upload / Malware Scan Hook",
+    "enabled": true
+  },
+  "security.encryption": {
+    "name": "Encryption / KMS / Secret Rotation",
+    "enabled": true
+  },
+  "security.siem": {
+    "name": "Security Log / SIEM / Alert Integration",
+    "enabled": true
+  },
+  "security.backup": {
+    "name": "Encrypted Backup / Restore Control",
+    "enabled": true
+  },
+  "loan.products.hub": {
+    "name": "Loan Products — All Products",
+    "enabled": true
+  },
+  "loan.group": {
+    "name": "Group Loan / JLG",
+    "enabled": true
+  },
+  "loan.group.members": {
+    "name": "Group Member Mapping / Minimum Member Rule",
+    "enabled": true
+  },
+  "loan.group.schedule": {
+    "name": "Group Loan 6-Month Schedule",
+    "enabled": true
+  },
+  "loan.daily.business": {
+    "name": "Daily Business / Shopkeeper Loan",
+    "enabled": true
+  },
+  "loan.daily.schedule": {
+    "name": "Daily 100-Day Repayment Schedule",
+    "enabled": true
+  },
+  "loan.daily.deductions": {
+    "name": "Upfront Fee / Interest / Deduction Breakdown",
+    "enabled": true
+  },
+  "loan.consumer": {
+    "name": "Consumer Loan",
+    "enabled": true
+  },
+  "loan.gold": {
+    "name": "Gold Loan",
+    "enabled": true
+  },
+  "loan.gold.valuation": {
+    "name": "Gold Valuation / LTV / Purity",
+    "enabled": true
+  },
+  "loan.gold.collateral": {
+    "name": "Gold Packet / Collateral / Vault Register",
+    "enabled": true
+  },
+  "loan.gold.release": {
+    "name": "Gold Release / Closure Control",
+    "enabled": true
+  },
+  "loan.account.id": {
+    "name": "Loan Account ID / Loan Account Number Generator",
+    "enabled": true
+  },
+  "loan.payment.mapping": {
+    "name": "Loan Payment Auto-Mapping by Loan Account ID",
+    "enabled": true
+  },
+  "loan.digital.autopost": {
+    "name": "UPI / Bank / Digital Loan Payment Auto-Post",
+    "enabled": true
+  },
+  "loan.agent.cash": {
+    "name": "Agent Cash Collection Posting",
+    "enabled": true
+  },
+  "loan.agent.sms": {
+    "name": "Immediate Agent-Collected SMS / Receipt",
+    "enabled": true
+  },
+  "loan.cash.settlement": {
+    "name": "Agent Cash → Branch Settlement",
+    "enabled": true
+  },
+  "loan.cash.nextday": {
+    "name": "Next-Day Branch Cash Confirmation / Reconciliation",
+    "enabled": true
+  },
+  "loan.collection.exception": {
+    "name": "Collection Settlement Exception Queue",
+    "enabled": true
+  },
+  "loan.customer.receipt": {
+    "name": "Loan Payment PDF / SMS Receipt",
+    "enabled": true
+  },
+  "loan.product.rules": {
+    "name": "Loan Product Rule / Eligibility Master",
+    "enabled": true
+  },
+  "loan.pricing.disclosure": {
+    "name": "Loan Pricing / Fees / Interest Disclosure",
+    "enabled": true
+  },
+  "loan.apr.config": {
+    "name": "APR / Effective Cost Configuration",
+    "enabled": true
+  },
+  "loan.autodebit.mandate": {
+    "name": "Auto-Debit / Mandate / eNACH-UPI Autopay Mapping",
+    "enabled": true
+  },
+  "loan.partial.prepay": {
+    "name": "Part Payment / Prepayment / Foreclosure",
+    "enabled": true
+  },
+  "loan.penalty.rules": {
+    "name": "Late Fee / Penal Charge Rules",
+    "enabled": true
+  },
+  "loan.collection.route": {
+    "name": "Loan Collection Route / Agent Assignment",
+    "enabled": true
+  },
+  "loan.daily.summary": {
+    "name": "Daily Loan Collection / Settlement Summary",
+    "enabled": true
+  },
+  "loan.group.summary": {
+    "name": "Group Loan Member-wise Collection Summary",
+    "enabled": true
+  },
+  "migration.hub": {
+    "name": "Legacy CMS Data Migration",
+    "enabled": true
+  },
+  "migration.branch.batch": {
+    "name": "Branch-wise Bulk Upload",
+    "enabled": true
+  },
+  "migration.pdf.upload": {
+    "name": "PDF Data Import / Extraction",
+    "enabled": true
+  },
+  "migration.csv.excel": {
+    "name": "CSV / Excel Preferred Import",
+    "enabled": true
+  },
+  "migration.sql.json": {
+    "name": "SQL / JSON Import Adapter",
+    "enabled": true
+  },
+  "migration.file.quarantine": {
+    "name": "Upload Quarantine / Malware Scan",
+    "enabled": true
+  },
+  "migration.hash": {
+    "name": "Source File Hash / Integrity Check",
+    "enabled": true
+  },
+  "migration.extract": {
+    "name": "Data Extraction / Parser",
+    "enabled": true
+  },
+  "migration.field.map": {
+    "name": "Legacy Field Mapping",
+    "enabled": true
+  },
+  "migration.branch.map": {
+    "name": "Legacy Branch → New Branch Mapping",
+    "enabled": true
+  },
+  "migration.product.map": {
+    "name": "Legacy Product / Account Type Mapping",
+    "enabled": true
+  },
+  "migration.customer.map": {
+    "name": "Customer / Member ID Mapping",
+    "enabled": true
+  },
+  "migration.account.map": {
+    "name": "Account / Loan Account Mapping",
+    "enabled": true
+  },
+  "migration.validation": {
+    "name": "Migration Validation Rules",
+    "enabled": true
+  },
+  "migration.duplicate": {
+    "name": "Duplicate / Existing Record Detection",
+    "enabled": true
+  },
+  "migration.dryrun": {
+    "name": "Dry Run / Preview Import",
+    "enabled": true
+  },
+  "migration.staging": {
+    "name": "Migration Staging Area",
+    "enabled": true
+  },
+  "migration.makerchecker": {
+    "name": "Migration Maker-Checker Approval",
+    "enabled": true
+  },
+  "migration.commit": {
+    "name": "Approved Migration Commit",
+    "enabled": true
+  },
+  "migration.reconcile": {
+    "name": "Post-Migration Reconciliation",
+    "enabled": true
+  },
+  "migration.exception": {
+    "name": "Migration Exception Queue",
+    "enabled": true
+  },
+  "migration.rollback": {
+    "name": "Migration Rollback / Batch Reversal",
+    "enabled": true
+  },
+  "migration.report": {
+    "name": "Migration Import Report / Error Report",
+    "enabled": true
+  },
+  "migration.audit": {
+    "name": "Migration Audit Trail",
+    "enabled": true
+  },
+  "migration.archive": {
+    "name": "Source File Secure Archive / Retention",
+    "enabled": true
+  },
+  "cash.teller.open": {
+    "name": "Teller Opening Cash / Till Open",
+    "enabled": true
+  },
+  "cash.teller.close": {
+    "name": "Teller Closing Cash / Till Close",
+    "enabled": true
+  },
+  "cash.denomination": {
+    "name": "Cash Denomination Register",
+    "enabled": true
+  },
+  "cash.teller.transfer": {
+    "name": "Teller-to-Teller Cash Transfer",
+    "enabled": true
+  },
+  "cash.vault.master": {
+    "name": "Branch Vault / Cash Chest Master",
+    "enabled": true
+  },
+  "cash.vault.inout": {
+    "name": "Vault Cash In / Out",
+    "enabled": true
+  },
+  "cash.short.excess": {
+    "name": "Cash Short / Excess Register",
+    "enabled": true
+  },
+  "cash.branch.remittance": {
+    "name": "Branch Cash Remittance / Bank Deposit",
+    "enabled": true
+  },
+  "cash.cashier.limit": {
+    "name": "Cashier / Teller Cash Limits",
+    "enabled": true
+  },
+  "cash.vault.audit": {
+    "name": "Cash / Vault Audit",
+    "enabled": true
+  },
+  "interest.engine": {
+    "name": "Interest Calculation Engine",
+    "enabled": true
+  },
+  "interest.rate.history": {
+    "name": "Interest Rate History / Effective Dates",
+    "enabled": true
+  },
+  "interest.savings.accrual": {
+    "name": "Savings Interest Accrual",
+    "enabled": true
+  },
+  "interest.fd.accrual": {
+    "name": "FD Interest Accrual / Maturity",
+    "enabled": true
+  },
+  "interest.rd.accrual": {
+    "name": "RD Interest Accrual / Maturity",
+    "enabled": true
+  },
+  "interest.loan.accrual": {
+    "name": "Loan Interest Accrual",
+    "enabled": true
+  },
+  "interest.posting": {
+    "name": "Interest Posting Batch",
+    "enabled": true
+  },
+  "interest.adjustment": {
+    "name": "Interest Adjustment / Reversal",
+    "enabled": true
+  },
+  "interest.backdated": {
+    "name": "Back-Dated Interest Recalculation",
+    "enabled": true
+  },
+  "interest.audit": {
+    "name": "Interest Calculation Audit",
+    "enabled": true
+  },
+  "period.business.calendar": {
+    "name": "Business Day / Holiday Calendar",
+    "enabled": true
+  },
+  "period.month.end": {
+    "name": "Month-End Processing",
+    "enabled": true
+  },
+  "period.quarter.end": {
+    "name": "Quarter-End Processing",
+    "enabled": true
+  },
+  "period.year.end": {
+    "name": "Financial Year-End Processing",
+    "enabled": true
+  },
+  "period.opening.balance": {
+    "name": "Year Opening Balance Carry-Forward",
+    "enabled": true
+  },
+  "period.close.checklist": {
+    "name": "Period Close Checklist / Sign-Off",
+    "enabled": true
+  },
+  "period.reopen": {
+    "name": "Period Reopen / Controlled Adjustment",
+    "enabled": true
+  },
+  "standing.master": {
+    "name": "Standing Instruction Master",
+    "enabled": true
+  },
+  "standing.rd": {
+    "name": "RD Auto-Debit Standing Instruction",
+    "enabled": true
+  },
+  "standing.loan": {
+    "name": "Loan EMI Scheduled Debit",
+    "enabled": true
+  },
+  "standing.fees": {
+    "name": "Recurring Fee / Charge Instruction",
+    "enabled": true
+  },
+  "standing.mandate": {
+    "name": "Mandate / eNACH / UPI AutoPay Registry",
+    "enabled": true
+  },
+  "standing.run": {
+    "name": "Standing Instruction Execution Batch",
+    "enabled": true
+  },
+  "standing.failed": {
+    "name": "Failed Standing Instruction Queue",
+    "enabled": true
+  },
+  "standing.cancel": {
+    "name": "Standing Instruction Pause / Cancel",
+    "enabled": true
+  },
+  "standing.audit": {
+    "name": "Standing Instruction Audit",
+    "enabled": true
+  },
+  "lifecycle.profile.change": {
+    "name": "Customer Profile Change Request",
+    "enabled": true
+  },
+  "lifecycle.mobile.change": {
+    "name": "Mobile Number Change / Verification",
+    "enabled": true
+  },
+  "lifecycle.email.change": {
+    "name": "Email Change / Verification",
+    "enabled": true
+  },
+  "lifecycle.address.change": {
+    "name": "Address Change",
+    "enabled": true
+  },
+  "lifecycle.signature.change": {
+    "name": "Signature Change / Update",
+    "enabled": true
+  },
+  "lifecycle.nominee.change": {
+    "name": "Nominee Change",
+    "enabled": true
+  },
+  "lifecycle.rekyc": {
+    "name": "Re-KYC / KYC Expiry Review",
+    "enabled": true
+  },
+  "lifecycle.dormant.reactivate": {
+    "name": "Dormant Account Reactivation",
+    "enabled": true
+  },
+  "lifecycle.deceased.claim": {
+    "name": "Deceased Member / Account Claim",
+    "enabled": true
+  },
+  "lifecycle.successor.settlement": {
+    "name": "Nominee / Legal Heir Settlement",
+    "enabled": true
+  },
+  "lifecycle.member.exit": {
+    "name": "Member Exit / Share Settlement",
+    "enabled": true
+  },
+  "lifecycle.audit": {
+    "name": "Customer Lifecycle Change Audit",
+    "enabled": true
+  },
+  "recovery.dashboard": {
+    "name": "NPA / Recovery Dashboard",
+    "enabled": true
+  },
+  "recovery.dpd": {
+    "name": "DPD / Overdue Ageing Buckets",
+    "enabled": true
+  },
+  "recovery.npa.classification": {
+    "name": "NPA / Asset Classification Rules",
+    "enabled": true
+  },
+  "recovery.agent.assignment": {
+    "name": "Recovery Agent / Officer Assignment",
+    "enabled": true
+  },
+  "recovery.followup": {
+    "name": "Recovery Follow-Up / Visit Log",
+    "enabled": true
+  },
+  "recovery.promise": {
+    "name": "Promise-to-Pay Tracking",
+    "enabled": true
+  },
+  "recovery.notice": {
+    "name": "Recovery Notice / Communication",
+    "enabled": true
+  },
+  "recovery.settlement": {
+    "name": "Loan Settlement / OTS Workflow",
+    "enabled": true
+  },
+  "recovery.writeoff": {
+    "name": "Write-Off / Recovery-after-Write-Off Control",
+    "enabled": true
+  },
+  "recovery.provision": {
+    "name": "Provisioning Rule / Report",
+    "enabled": true
+  },
+  "recovery.legal": {
+    "name": "Legal Recovery Case Tracking",
+    "enabled": true
+  },
+  "recovery.audit": {
+    "name": "Recovery / NPA Audit",
+    "enabled": true
+  },
+  "dms.hub": {
+    "name": "Document Management System",
+    "enabled": true
+  },
+  "dms.upload": {
+    "name": "Secure Document Upload / Scan",
+    "enabled": true
+  },
+  "dms.category": {
+    "name": "Document Category / Type Master",
+    "enabled": true
+  },
+  "dms.version": {
+    "name": "Document Version / Replacement",
+    "enabled": true
+  },
+  "dms.expiry": {
+    "name": "Document Expiry / Renewal Alerts",
+    "enabled": true
+  },
+  "dms.customer": {
+    "name": "Customer / Member Documents",
+    "enabled": true
+  },
+  "dms.loan": {
+    "name": "Loan / Gold Loan Documents",
+    "enabled": true
+  },
+  "dms.agreement": {
+    "name": "Agreement / Sanction Document Archive",
+    "enabled": true
+  },
+  "dms.search": {
+    "name": "Document Search / Filter",
+    "enabled": true
+  },
+  "dms.retention": {
+    "name": "Document Retention / Disposal Control",
+    "enabled": true
+  },
+  "dms.audit": {
+    "name": "Document Access / Change Audit",
+    "enabled": true
+  },
+  "certificate.hub": {
+    "name": "Certificates & Statements",
+    "enabled": true
+  },
+  "certificate.balance": {
+    "name": "Balance Certificate",
+    "enabled": true
+  },
+  "certificate.interest": {
+    "name": "Interest Certificate",
+    "enabled": true
+  },
+  "certificate.loan.statement": {
+    "name": "Loan Statement / Account Extract",
+    "enabled": true
+  },
+  "certificate.fd": {
+    "name": "FD Certificate / Advice",
+    "enabled": true
+  },
+  "certificate.rd": {
+    "name": "RD Certificate / Statement",
+    "enabled": true
+  },
+  "certificate.noc": {
+    "name": "Loan Closure NOC / No-Due Certificate",
+    "enabled": true
+  },
+  "certificate.consolidated": {
+    "name": "Customer Consolidated Statement",
+    "enabled": true
+  },
+  "certificate.share": {
+    "name": "Member Share Certificate / Statement",
+    "enabled": true
+  },
+  "certificate.pdf": {
+    "name": "Certificate PDF / Verification",
+    "enabled": true
+  },
+  "suspense.hub": {
+    "name": "Suspense / Unidentified Credit Management",
+    "enabled": true
+  },
+  "suspense.unidentified": {
+    "name": "Unidentified Credit / Payment Parking",
+    "enabled": true
+  },
+  "suspense.match": {
+    "name": "Suspense Matching / Customer Mapping",
+    "enabled": true
+  },
+  "suspense.release": {
+    "name": "Suspense Release / Final Posting",
+    "enabled": true
+  },
+  "correction.wrong.account": {
+    "name": "Wrong Account Posting Correction",
+    "enabled": true
+  },
+  "correction.amount": {
+    "name": "Wrong Amount Correction",
+    "enabled": true
+  },
+  "correction.backdated": {
+    "name": "Back-Dated Correction Request",
+    "enabled": true
+  },
+  "correction.reversal": {
+    "name": "Correction Reversal / Re-Post",
+    "enabled": true
+  },
+  "correction.makerchecker": {
+    "name": "Correction Maker-Checker Approval",
+    "enabled": true
+  },
+  "correction.audit": {
+    "name": "Correction / Suspense Audit",
+    "enabled": true
+  },
+  "tds.master": {
+    "name": "TDS / Withholding Tax Rule Master",
+    "enabled": true
+  },
+  "tds.customer.status": {
+    "name": "Customer Tax / PAN Status",
+    "enabled": true
+  },
+  "tds.deposit.interest": {
+    "name": "Deposit Interest TDS Calculation",
+    "enabled": true
+  },
+  "tds.deduction": {
+    "name": "TDS Deduction / Ledger Posting",
+    "enabled": true
+  },
+  "tds.threshold": {
+    "name": "TDS Threshold / Exemption Rules",
+    "enabled": true
+  },
+  "tds.certificate": {
+    "name": "TDS Certificate / Tax Statement",
+    "enabled": true
+  },
+  "tds.report": {
+    "name": "TDS / Tax Reports",
+    "enabled": true
+  },
+  "tds.reversal": {
+    "name": "TDS Adjustment / Reversal",
+    "enabled": true
+  },
+  "interbranch.hub": {
+    "name": "Inter-Branch Accounting",
+    "enabled": true
+  },
+  "interbranch.transfer": {
+    "name": "Inter-Branch Transfer / Posting",
+    "enabled": true
+  },
+  "interbranch.cash": {
+    "name": "Inter-Branch Cash Movement",
+    "enabled": true
+  },
+  "interbranch.gl": {
+    "name": "Inter-Branch GL / Due-To Due-From",
+    "enabled": true
+  },
+  "interbranch.pending": {
+    "name": "Inter-Branch Pending Items",
+    "enabled": true
+  },
+  "interbranch.settlement": {
+    "name": "Inter-Branch Settlement",
+    "enabled": true
+  },
+  "interbranch.reconcile": {
+    "name": "Inter-Branch Reconciliation",
+    "enabled": true
+  },
+  "interbranch.audit": {
+    "name": "Inter-Branch Audit",
+    "enabled": true
+  },
+  "access.review": {
+    "name": "User Access Review Dashboard",
+    "enabled": true
+  },
+  "access.inactive": {
+    "name": "Inactive / Dormant User Review",
+    "enabled": true
+  },
+  "access.transfer": {
+    "name": "Transferred / Resigned Staff Access Closure",
+    "enabled": true
+  },
+  "access.privilege": {
+    "name": "Privilege / High-Risk Role Review",
+    "enabled": true
+  },
+  "access.branch.scope": {
+    "name": "Branch Scope Access Review",
+    "enabled": true
+  },
+  "access.certification": {
+    "name": "Periodic Access Certification",
+    "enabled": true
+  },
+  "access.emergency": {
+    "name": "Emergency / Break-Glass Access Review",
+    "enabled": true
+  },
+  "access.report": {
+    "name": "User Access Review Report",
+    "enabled": true
+  },
+  "notice.board": {
+    "name": "Admin Notice / Customer Broadcast",
+    "enabled": true
+  },
+  "job.scheduler": {
+    "name": "Batch Job Scheduler / Job Monitor",
+    "enabled": true
+  },
+  "job.failed": {
+    "name": "Failed Batch Job / Retry Queue",
+    "enabled": true
+  },
+  "config.version": {
+    "name": "Configuration Version / Effective Date Control",
+    "enabled": true
+  },
+  "config.change.audit": {
+    "name": "Configuration Change Audit",
+    "enabled": true
+  },
+  "fraud.dashboard": {
+    "name": "Fraud Monitoring Dashboard",
+    "enabled": true
+  },
+  "fraud.rules": {
+    "name": "Transaction Fraud / Velocity Rules",
+    "enabled": true
+  },
+  "fraud.device": {
+    "name": "Device / IP / Login Risk Monitoring",
+    "enabled": true
+  },
+  "fraud.case": {
+    "name": "Fraud Alert / Case Management",
+    "enabled": true
+  },
+  "fraud.block": {
+    "name": "Fraud Hold / Step-Up / Block Workflow",
+    "enabled": true
+  },
+  "fraud.audit": {
+    "name": "Fraud Investigation Audit",
+    "enabled": true
+  },
+  "compliance.pep": {
+    "name": "PEP Screening",
+    "enabled": true
+  },
+  "compliance.sanctions": {
+    "name": "Sanctions / Watchlist Screening",
+    "enabled": true
+  },
+  "compliance.adverse": {
+    "name": "Adverse / Risk Screening",
+    "enabled": true
+  },
+  "compliance.case": {
+    "name": "Compliance Case Management",
+    "enabled": true
+  },
+  "compliance.calendar": {
+    "name": "Compliance / Statutory Calendar",
+    "enabled": true
+  },
+  "compliance.returns": {
+    "name": "Regulatory / Statutory Returns",
+    "enabled": true
+  },
+  "compliance.export": {
+    "name": "Compliance Report / Export",
+    "enabled": true
+  },
+  "bureau.hub": {
+    "name": "Credit Bureau / CIBIL Integration",
+    "enabled": true
+  },
+  "bureau.consent": {
+    "name": "Credit Bureau Consent",
+    "enabled": true
+  },
+  "bureau.fetch": {
+    "name": "Credit Report / Score Fetch",
+    "enabled": true
+  },
+  "bureau.loan.rule": {
+    "name": "Bureau Score Loan Eligibility Rules",
+    "enabled": true
+  },
+  "bureau.audit": {
+    "name": "Credit Bureau Access Audit",
+    "enabled": true
+  },
+  "finance.balance.sheet": {
+    "name": "Balance Sheet",
+    "enabled": true
+  },
+  "finance.profit.loss": {
+    "name": "Profit & Loss / Income Statement",
+    "enabled": true
+  },
+  "finance.cashflow": {
+    "name": "Cash Flow Statement",
+    "enabled": true
+  },
+  "finance.gl.schedule": {
+    "name": "GL Schedules / Financial Statement Mapping",
+    "enabled": true
+  },
+  "finance.period.compare": {
+    "name": "Period / Branch Financial Comparison",
+    "enabled": true
+  },
+  "liquidity.dashboard": {
+    "name": "Liquidity / Cash Position Dashboard",
+    "enabled": true
+  },
+  "liquidity.alm": {
+    "name": "Asset Liability Management / Maturity Buckets",
+    "enabled": true
+  },
+  "liquidity.gap": {
+    "name": "Liquidity Gap / Maturity Mismatch Report",
+    "enabled": true
+  },
+  "card.hub": {
+    "name": "ATM / Debit Card Management",
+    "enabled": true
+  },
+  "card.issue": {
+    "name": "Card Issue / Link to Account",
+    "enabled": true
+  },
+  "card.pin": {
+    "name": "Card PIN Set / Reset Workflow",
+    "enabled": true
+  },
+  "card.hotlist": {
+    "name": "Card Hotlist / Block / Unblock",
+    "enabled": true
+  },
+  "card.limits": {
+    "name": "ATM / POS / Card Limits",
+    "enabled": true
+  },
+  "card.transaction": {
+    "name": "ATM / Card Transaction Inquiry",
+    "enabled": true
+  },
+  "card.dispute": {
+    "name": "ATM / Card Dispute / Failed Cash Claim",
+    "enabled": true
+  },
+  "card.reconcile": {
+    "name": "ATM / Card Reconciliation",
+    "enabled": true
+  },
+  "beneficiary.cooling": {
+    "name": "Beneficiary Cooling Period / Activation",
+    "enabled": true
+  },
+  "payment.cutoff": {
+    "name": "NEFT / RTGS / IMPS Cut-off & Availability Rules",
+    "enabled": true
+  },
+  "payment.rail.status": {
+    "name": "Payment Rail Availability / Maintenance Status",
+    "enabled": true
+  },
+  "payment.limit.matrix": {
+    "name": "Channel / Rail / Customer Limit Matrix",
+    "enabled": true
+  },
+  "cheque.positive.pay": {
+    "name": "Cheque Positive Pay / Confirmation",
+    "enabled": true
+  },
+  "deposit.lien": {
+    "name": "FD / Deposit Lien Marking",
+    "enabled": true
+  },
+  "deposit.loan.against": {
+    "name": "Loan Against FD / Deposit",
+    "enabled": true
+  },
+  "deposit.unclaimed": {
+    "name": "Unclaimed / Inoperative Deposit Register",
+    "enabled": true
+  },
+  "deposit.unclaimed.claim": {
+    "name": "Unclaimed Deposit Claim / Reactivation",
+    "enabled": true
+  },
+  "gold.overdue": {
+    "name": "Gold Loan Overdue / LTV Breach Monitoring",
+    "enabled": true
+  },
+  "gold.notice": {
+    "name": "Gold Loan Notice / Reminder",
+    "enabled": true
+  },
+  "gold.auction": {
+    "name": "Gold Loan Auction Workflow",
+    "enabled": true
+  },
+  "gold.auction.settlement": {
+    "name": "Gold Auction Proceeds / Surplus Settlement",
+    "enabled": true
+  },
+  "gold.auction.audit": {
+    "name": "Gold Auction Audit Trail",
+    "enabled": true
+  },
+  "data.export": {
+    "name": "Controlled Customer / Account Data Export",
+    "enabled": true
+  },
+  "data.archive": {
+    "name": "Data Archive / Cold Storage",
+    "enabled": true
+  },
+  "data.purge": {
+    "name": "Retention-Based Data Purge / Disposal",
+    "enabled": true
+  },
+  "data.mask": {
+    "name": "Non-Production Data Masking",
+    "enabled": true
+  },
+  "data.audit": {
+    "name": "Data Export / Archive / Purge Audit",
+    "enabled": true
+  },
+  "ops.observability": {
+    "name": "Observability Dashboard",
+    "enabled": true
+  },
+  "ops.metrics": {
+    "name": "System Metrics / Capacity Monitoring",
+    "enabled": true
+  },
+  "ops.logs": {
+    "name": "Central Logs / Search",
+    "enabled": true
+  },
+  "ops.traces": {
+    "name": "Distributed Trace / Correlation Search",
+    "enabled": true
+  },
+  "ops.incident": {
+    "name": "Incident Management / Severity Workflow",
+    "enabled": true
+  },
+  "ops.maintenance": {
+    "name": "Maintenance Mode / Customer Notice",
+    "enabled": true
+  },
+  "ops.feature.flags": {
+    "name": "Feature Flags / Controlled Rollout",
+    "enabled": true
+  },
+  "bcp.plan": {
+    "name": "Business Continuity / BCP Plan",
+    "enabled": true
+  },
+  "bcp.rpo.rto": {
+    "name": "RPO / RTO Configuration & Evidence",
+    "enabled": true
+  },
+  "bcp.dr.failover": {
+    "name": "DR Failover / Failback Runbook",
+    "enabled": true
+  },
+  "security.key.rotation": {
+    "name": "Encryption Key Rotation",
+    "enabled": true
+  },
+  "security.cert.rotation": {
+    "name": "TLS / mTLS Certificate Rotation",
+    "enabled": true
+  }
+}

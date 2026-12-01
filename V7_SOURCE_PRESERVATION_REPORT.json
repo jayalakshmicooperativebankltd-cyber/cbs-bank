@@ -1,0 +1,41 @@
+{
+  "previous_master": "JAYALAKSHMI_CBS_V7_WITH_V8_ACCOUNTING_ONE_MASTER.zip",
+  "baseline_file_count": 172,
+  "integrated_file_count": 180,
+  "removed_baseline_files": [],
+  "modified_baseline_files": [
+    ".env.example",
+    "bin/install.php",
+    "database.sql",
+    "database/schema.sql",
+    "public/android-customer/assets/app.js",
+    "public/android-customer/index.php",
+    "public/android-customer/service-worker.js",
+    "public/branch-admin/assets/app.js",
+    "public/branch-admin/index.php",
+    "public/collection-android/assets/app.js",
+    "public/collection-android/index.php",
+    "public/collection-android/service-worker.js",
+    "public/customer-web/assets/app.js",
+    "public/customer-web/index.php",
+    "public/ios-customer/assets/app.js",
+    "public/ios-customer/index.php",
+    "public/ios-customer/service-worker.js",
+    "public/super-admin/assets/app.js",
+    "public/super-admin/index.php",
+    "src/Domain/LoanService.php",
+    "src/Http/Api.php",
+    "tests/run.php"
+  ],
+  "new_files": [
+    "INSTALL_FINAL_V7_ACCOUNTING_PRODUCT_LEDGER.md",
+    "QUICK_START_TELUGU_FINAL_V7.md",
+    "bin/migrate_product_subaccounts_v7.php",
+    "bin/preflight_product_subaccounts_v7.php",
+    "bin/product_interest_job.php",
+    "database/product_subaccounts_v7.sql",
+    "src/Core/ProductStatementPdf.php",
+    "src/Domain/ProductSubaccounts.php"
+  ],
+  "note": "Original modules retained; new interest and product support extends V7 master. Financial UAT not certified."
+}

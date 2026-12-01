@@ -1,0 +1,32 @@
+-- Run once after taking a verified database backup. MySQL 8 / MariaDB InnoDB.
+-- Distinct from qr_profiles: each request is a ONE-TIME link, not a permanent customer QR.
+CREATE TABLE IF NOT EXISTS razorpay_payment_links (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  request_key VARCHAR(96) NOT NULL,
+  reference_id VARCHAR(40) NOT NULL,
+  provider_link_id VARCHAR(96) NULL,
+  customer_id INT NOT NULL,
+  branch_id INT NOT NULL,
+  target_type VARCHAR(12) NOT NULL,
+  target_id INT NOT NULL,
+  amount_paise BIGINT NOT NULL,
+  mobile_last4 CHAR(4) NOT NULL,
+  short_url VARCHAR(512) NULL,
+  status VARCHAR(24) NOT NULL DEFAULT 'CREATING',
+  provider_payment_id VARCHAR(96) NULL,
+  ledger_reference VARCHAR(96) NULL,
+  suspense_reference VARCHAR(96) NULL,
+  error_code VARCHAR(200) NULL,
+  created_by INT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  paid_at DATETIME NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_rpl_request (request_key),
+  UNIQUE KEY uq_rpl_reference (reference_id),
+  UNIQUE KEY uq_rpl_provider_link (provider_link_id),
+  UNIQUE KEY uq_rpl_payment (provider_payment_id),
+  KEY idx_rpl_customer (customer_id,id),
+  KEY idx_rpl_branch (branch_id,id),
+  KEY idx_rpl_target (target_type,target_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,2262 @@
+[
+  {
+    "service_id": "auth.login",
+    "name": "Login",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "auth.otp",
+    "name": "OTP Verification",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "auth.password",
+    "name": "Change Password",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "auth.device",
+    "name": "Device Binding / Session",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "dashboard",
+    "name": "Dashboard & Alerts",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "branch.master",
+    "name": "Branch Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "region.master",
+    "name": "Region Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "zone.master",
+    "name": "Zone Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "user.master",
+    "name": "User / Operator Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "roles.permissions",
+    "name": "Role & Permission Matrix",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "customer.master",
+    "name": "Customer Master / CIF",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "kyc.review",
+    "name": "KYC Review",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "aml.monitoring",
+    "name": "AML / Risk Monitoring",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.manage",
+    "name": "Account Management",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.inquiry",
+    "name": "Account Inquiry",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.savings",
+    "name": "Savings Account",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.current",
+    "name": "Current Account",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.statement",
+    "name": "Statement & Download",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "cash.deposit",
+    "name": "Cash Deposit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.withdrawal",
+    "name": "Cash Withdrawal",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "transfer.internal",
+    "name": "Internal Transfer",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "transfer.beneficiary",
+    "name": "Beneficiary Management",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "transfer.rails",
+    "name": "IMPS / NEFT / RTGS",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "transfer.bulk",
+    "name": "Bulk Payment",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "transaction.contra",
+    "name": "Contra Entry",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "transaction.status",
+    "name": "Transaction Status & Receipt",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "transaction.reversal",
+    "name": "Reversal / Refund",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "transaction.exception",
+    "name": "Exception Queue",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "transaction.engine",
+    "name": "Transaction Engine",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "maker.checker",
+    "name": "Maker-Checker Queue",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "entry.approval",
+    "name": "Entry Approval",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "freeze.lien",
+    "name": "Freeze / Lien / Limits",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "ledger.gl",
+    "name": "General Ledger",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "ledger.trial",
+    "name": "Trial Balance",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "reconciliation",
+    "name": "Reconciliation",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.singlebranch",
+    "name": "Single Branch Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.allbranches",
+    "name": "All Branches Consolidated Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.compare",
+    "name": "Branch Comparison Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.operator",
+    "name": "User / Operator Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.transaction",
+    "name": "Transaction Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.collection",
+    "name": "Collection Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.makerchecker",
+    "name": "Maker-Checker Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.gl",
+    "name": "GL Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.passbook",
+    "name": "Passbook Print Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.exceptions",
+    "name": "Audit Exceptions",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.export",
+    "name": "Audit Report Export",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.master",
+    "name": "Deposit Master",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.fd",
+    "name": "Fixed Deposit (FD)",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.rd",
+    "name": "Recurring Deposit (RD)",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.rate",
+    "name": "ROI / Interest Rate Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.charge",
+    "name": "FD / RD Charge Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.admin",
+    "name": "Loan Administration",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.dues",
+    "name": "Loan Dues",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.schedule",
+    "name": "Repayment Schedule",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.pastdue",
+    "name": "Loan Past Due",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.overdue",
+    "name": "Loan Overdue",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.report",
+    "name": "Loan Report",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.collection",
+    "name": "Loan Collection",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cheque.book",
+    "name": "Cheque Book Control",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cheque.clear",
+    "name": "Cheque Clearing",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cheque.stop",
+    "name": "Stop Cheque",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "passbook.issue",
+    "name": "Issue Passbook",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "passbook.reprint",
+    "name": "Reprint Passbook",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "passbook.align",
+    "name": "Passbook Page Alignment",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "passbook.lasttxn",
+    "name": "Last Printed Transaction",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "passbook.duplicate",
+    "name": "Duplicate Passbook",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.routes",
+    "name": "Assigned Routes",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.search",
+    "name": "Customer / Due Search",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.entry",
+    "name": "Collection Entry",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.mode",
+    "name": "Collection Mode / Reference",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.ack",
+    "name": "Customer Acknowledgement",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.offline",
+    "name": "Offline Queue",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.sync",
+    "name": "Sync Status",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.approve",
+    "name": "Approve Collection",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.summary",
+    "name": "Collection Summary",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.receipt",
+    "name": "Receipt + Agent EOD",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.pdf",
+    "name": "PDF Receipt",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.sms",
+    "name": "SMS Receipt",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "receipt.email",
+    "name": "Email Receipt",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.whatsapp",
+    "name": "WhatsApp Receipt",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.thermal",
+    "name": "Bluetooth / Thermal Print",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "member.profile",
+    "name": "Membership Profile",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "member.share",
+    "name": "Share Ledger",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "member.docs",
+    "name": "Documents & Requests",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.kyc",
+    "name": "Merchant KYC & Account Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.staticqr",
+    "name": "Static QR",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.dynamicqr",
+    "name": "Dynamic QR",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.status",
+    "name": "QR Payment Status",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.settlement",
+    "name": "Merchant Settlements",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.dispute",
+    "name": "Merchant Disputes",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.report",
+    "name": "Merchant Reports",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "commission.master",
+    "name": "Commission Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "rank.master",
+    "name": "Rank Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "bank.master",
+    "name": "Bank Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "promotion.master",
+    "name": "Promotion Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "fee.admission",
+    "name": "Admission Fee Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "fee.share",
+    "name": "Share Fee Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "fee.payment",
+    "name": "Payment Charge Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "product.catalog",
+    "name": "Product Catalog",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "product.eligibility",
+    "name": "Eligibility Rules",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "product.approval",
+    "name": "Product Draft / Approve / Publish",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "communication.templates",
+    "name": "Notification Templates",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "communication.queue",
+    "name": "SMS / Email / Push Queue",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "communication.retry",
+    "name": "Delivery / Retry",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "support.ticket",
+    "name": "Support Ticket System",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "complaint.tracking",
+    "name": "Complaints & Tracking",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "sla.tracking",
+    "name": "Grievance & SLA",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.catalog",
+    "name": "API Connector Catalog",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.sandbox",
+    "name": "Sandbox Configuration",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.trace",
+    "name": "Request / Response Trace",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.webhook",
+    "name": "Webhook Verification",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.health",
+    "name": "API Health / Latency",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.cert",
+    "name": "Certification Cases",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.production",
+    "name": "Production Enable",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "security.auditlog",
+    "name": "Immutable Audit Log",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.vapt",
+    "name": "VAPT Findings",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dr.backup",
+    "name": "DR / Backup Drill",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "readiness.uat",
+    "name": "UAT Evidence",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "readiness.approval",
+    "name": "Go-Live Approval Matrix",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "readiness.rollback",
+    "name": "Release / Rollback",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "legal.library",
+    "name": "Legal Library",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "legal.privacy",
+    "name": "Privacy & Consent",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "legal.retention",
+    "name": "Retention / Disposal",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "eod.close",
+    "name": "Close Day / EOD",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "pos.import",
+    "name": "Import Data From Device",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "pos.export",
+    "name": "Export Data To Device",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "pos.sync",
+    "name": "POS Device Sync",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "advisor.area",
+    "name": "Advisor Area",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.team",
+    "name": "Team Detail",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.mis",
+    "name": "MIS Report",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.business",
+    "name": "Business Detail",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.savings",
+    "name": "Savings Account Report",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "branch.settings",
+    "name": "Branch Settings / Limits",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "staff.teller",
+    "name": "Branch Teller / Desktop Operations",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "member.master",
+    "name": "Member Master / Membership Approval",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "member.admission",
+    "name": "Admission / Share Fee Processing",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "member.nominee",
+    "name": "Member Nominee Management",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "merchant.master",
+    "name": "Merchant Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "collection.agent",
+    "name": "Collection Agent Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.open",
+    "name": "Account Opening / Approval",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.close",
+    "name": "Account Closure",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "account.dormancy",
+    "name": "Dormant / Inoperative Account Control",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.maturity",
+    "name": "FD/RD Maturity / Renewal / Premature Closure",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.application",
+    "name": "Loan Application",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.eligibility",
+    "name": "Loan Eligibility / Risk Check",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.verification",
+    "name": "Loan Field Verification",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.disbursement",
+    "name": "Loan Disbursement Authorization",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.restructure",
+    "name": "Loan Reschedule / Restructure",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.closure",
+    "name": "Loan Closure / NOC",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cheque.return",
+    "name": "Cheque Return / Bounce",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "transfer.upi",
+    "name": "UPI / QR Payment Rail",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "transaction.idempotency",
+    "name": "Duplicate Transaction / Idempotency Control",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "ledger.coa",
+    "name": "Chart of Accounts",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "settlement.monitor",
+    "name": "Settlement Monitoring",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "product.rate",
+    "name": "Product Rate Versions",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "product.charge",
+    "name": "Product Charge Rules",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "communication.consent",
+    "name": "Communication Consent",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "communication.test",
+    "name": "Notification Test Send",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.bank",
+    "name": "Bank API / Host-to-Host",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "api.kyc",
+    "name": "KYC API Connector",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "api.otp",
+    "name": "OTP Provider Connector",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "api.sms",
+    "name": "SMS / Email Provider Connector",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "api.qr",
+    "name": "QR / Payment Connector",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "security.secrets",
+    "name": "Secrets / Certificate / Key Management",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.alerts",
+    "name": "Security / Suspicious Login Alerts",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "eod.reopen",
+    "name": "EOD Exception / Reopen Control",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.deposit",
+    "name": "Deposit Report",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.collection",
+    "name": "Collection Report",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.daily",
+    "name": "Daily / EOD Report",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "report.branch",
+    "name": "Branch Performance Report",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "legal.grievance",
+    "name": "Grievance Policy / Escalation",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "balance.minimum.rule",
+    "name": "Minimum Balance / AMB Rule Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.master",
+    "name": "All Service Charges Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.minimum.balance",
+    "name": "Minimum Balance Non-Maintenance Charge",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.sms",
+    "name": "SMS Charge Master",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "charge.account.maintenance",
+    "name": "Account Maintenance Charge",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.cheque",
+    "name": "Cheque / Cheque Book Charges",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.passbook",
+    "name": "Passbook / Duplicate Passbook Charges",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.transfer",
+    "name": "IMPS / NEFT / RTGS / UPI Charges",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "charge.schedule",
+    "name": "Periodic Charge Schedule / Monthly Auto-Debit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.preview",
+    "name": "Charge & GST Preview / Simulation",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.posting",
+    "name": "Automatic Charge Posting",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.history",
+    "name": "Customer Charges & Tax History",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.exemption",
+    "name": "Charge Waiver / Exemption Rules",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.failed",
+    "name": "Failed / Insufficient Balance Charge Queue",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "charge.reversal",
+    "name": "Charge Reversal / Refund",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "tax.gst",
+    "name": "GST / Tax Rule Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "tax.invoice",
+    "name": "Charge Tax Invoice / Reference",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "notification.charge.debit",
+    "name": "Charge Debit SMS / Push Notification",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "notification.low.balance",
+    "name": "Minimum Balance Warning Alert",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "audit.charges",
+    "name": "Charges & GST Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.engine",
+    "name": "Universal Payment Receipt Engine",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.pdf.download",
+    "name": "PDF Receipt Auto-Generate / Download",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.template.master",
+    "name": "Receipt Template / Header Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.logo.master",
+    "name": "Receipt Logo / Branding Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.numbering",
+    "name": "Receipt Number / Sequence Master",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.transaction.map",
+    "name": "Receipt Service / Transaction Mapping",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.search",
+    "name": "Receipt Search / Filter / Reprint",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.verify",
+    "name": "Receipt Verification / QR / Hash",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.audit",
+    "name": "Receipt Generation / Reprint Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "receipt.delivery",
+    "name": "Receipt PDF / SMS / Email Delivery Status",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "security.admin.mfa",
+    "name": "Admin MFA / Step-Up Authentication",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.ip.policy",
+    "name": "Admin IP / Network Access Policy",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.session",
+    "name": "Admin Session Timeout / Concurrent Session Control",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.rate.limit",
+    "name": "Login / API Rate Limit & Lockout",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.csp",
+    "name": "Web Security Headers / CSP / HSTS",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.csrf",
+    "name": "CSRF / Origin Protection",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.input",
+    "name": "Input Validation / Injection Protection",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.upload",
+    "name": "Secure File Upload / Malware Scan Hook",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.encryption",
+    "name": "Encryption / KMS / Secret Rotation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.siem",
+    "name": "Security Log / SIEM / Alert Integration",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.backup",
+    "name": "Encrypted Backup / Restore Control",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.products.hub",
+    "name": "Loan Products — All Products",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.group",
+    "name": "Group Loan / JLG",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.group.members",
+    "name": "Group Member Mapping / Minimum Member Rule",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.group.schedule",
+    "name": "Group Loan 6-Month Schedule",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.daily.business",
+    "name": "Daily Business / Shopkeeper Loan",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.daily.schedule",
+    "name": "Daily 100-Day Repayment Schedule",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.daily.deductions",
+    "name": "Upfront Fee / Interest / Deduction Breakdown",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.consumer",
+    "name": "Consumer Loan",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.gold",
+    "name": "Gold Loan",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.gold.valuation",
+    "name": "Gold Valuation / LTV / Purity",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.gold.collateral",
+    "name": "Gold Packet / Collateral / Vault Register",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.gold.release",
+    "name": "Gold Release / Closure Control",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.account.id",
+    "name": "Loan Account ID / Loan Account Number Generator",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.payment.mapping",
+    "name": "Loan Payment Auto-Mapping by Loan Account ID",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.digital.autopost",
+    "name": "UPI / Bank / Digital Loan Payment Auto-Post",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "loan.agent.cash",
+    "name": "Agent Cash Collection Posting",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.agent.sms",
+    "name": "Immediate Agent-Collected SMS / Receipt",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "loan.cash.settlement",
+    "name": "Agent Cash → Branch Settlement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.cash.nextday",
+    "name": "Next-Day Branch Cash Confirmation / Reconciliation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.collection.exception",
+    "name": "Collection Settlement Exception Queue",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.customer.receipt",
+    "name": "Loan Payment PDF / SMS Receipt",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "loan.product.rules",
+    "name": "Loan Product Rule / Eligibility Master",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.pricing.disclosure",
+    "name": "Loan Pricing / Fees / Interest Disclosure",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.apr.config",
+    "name": "APR / Effective Cost Configuration",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.autodebit.mandate",
+    "name": "Auto-Debit / Mandate / eNACH-UPI Autopay Mapping",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "loan.partial.prepay",
+    "name": "Part Payment / Prepayment / Foreclosure",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.penalty.rules",
+    "name": "Late Fee / Penal Charge Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.collection.route",
+    "name": "Loan Collection Route / Agent Assignment",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.daily.summary",
+    "name": "Daily Loan Collection / Settlement Summary",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "loan.group.summary",
+    "name": "Group Loan Member-wise Collection Summary",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.hub",
+    "name": "Legacy CMS Data Migration",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.branch.batch",
+    "name": "Branch-wise Bulk Upload",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.pdf.upload",
+    "name": "PDF Data Import / Extraction",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.csv.excel",
+    "name": "CSV / Excel Preferred Import",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.sql.json",
+    "name": "SQL / JSON Import Adapter",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.file.quarantine",
+    "name": "Upload Quarantine / Malware Scan",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.hash",
+    "name": "Source File Hash / Integrity Check",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.extract",
+    "name": "Data Extraction / Parser",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.field.map",
+    "name": "Legacy Field Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.branch.map",
+    "name": "Legacy Branch → New Branch Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.product.map",
+    "name": "Legacy Product / Account Type Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.customer.map",
+    "name": "Customer / Member ID Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.account.map",
+    "name": "Account / Loan Account Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.validation",
+    "name": "Migration Validation Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.duplicate",
+    "name": "Duplicate / Existing Record Detection",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.dryrun",
+    "name": "Dry Run / Preview Import",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.staging",
+    "name": "Migration Staging Area",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.makerchecker",
+    "name": "Migration Maker-Checker Approval",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.commit",
+    "name": "Approved Migration Commit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.reconcile",
+    "name": "Post-Migration Reconciliation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.exception",
+    "name": "Migration Exception Queue",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.rollback",
+    "name": "Migration Rollback / Batch Reversal",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.report",
+    "name": "Migration Import Report / Error Report",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.audit",
+    "name": "Migration Audit Trail",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "migration.archive",
+    "name": "Source File Secure Archive / Retention",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.teller.open",
+    "name": "Teller Opening Cash / Till Open",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.teller.close",
+    "name": "Teller Closing Cash / Till Close",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.denomination",
+    "name": "Cash Denomination Register",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.teller.transfer",
+    "name": "Teller-to-Teller Cash Transfer",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.vault.master",
+    "name": "Branch Vault / Cash Chest Master",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.vault.inout",
+    "name": "Vault Cash In / Out",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.short.excess",
+    "name": "Cash Short / Excess Register",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.branch.remittance",
+    "name": "Branch Cash Remittance / Bank Deposit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.cashier.limit",
+    "name": "Cashier / Teller Cash Limits",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cash.vault.audit",
+    "name": "Cash / Vault Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.engine",
+    "name": "Interest Calculation Engine",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.rate.history",
+    "name": "Interest Rate History / Effective Dates",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.savings.accrual",
+    "name": "Savings Interest Accrual",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.fd.accrual",
+    "name": "FD Interest Accrual / Maturity",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.rd.accrual",
+    "name": "RD Interest Accrual / Maturity",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.loan.accrual",
+    "name": "Loan Interest Accrual",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.posting",
+    "name": "Interest Posting Batch",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.adjustment",
+    "name": "Interest Adjustment / Reversal",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.backdated",
+    "name": "Back-Dated Interest Recalculation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interest.audit",
+    "name": "Interest Calculation Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "period.business.calendar",
+    "name": "Business Day / Holiday Calendar",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "period.month.end",
+    "name": "Month-End Processing",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "period.quarter.end",
+    "name": "Quarter-End Processing",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "period.year.end",
+    "name": "Financial Year-End Processing",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "period.opening.balance",
+    "name": "Year Opening Balance Carry-Forward",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "period.close.checklist",
+    "name": "Period Close Checklist / Sign-Off",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "period.reopen",
+    "name": "Period Reopen / Controlled Adjustment",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.master",
+    "name": "Standing Instruction Master",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.rd",
+    "name": "RD Auto-Debit Standing Instruction",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.loan",
+    "name": "Loan EMI Scheduled Debit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.fees",
+    "name": "Recurring Fee / Charge Instruction",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.mandate",
+    "name": "Mandate / eNACH / UPI AutoPay Registry",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "standing.run",
+    "name": "Standing Instruction Execution Batch",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.failed",
+    "name": "Failed Standing Instruction Queue",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.cancel",
+    "name": "Standing Instruction Pause / Cancel",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "standing.audit",
+    "name": "Standing Instruction Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.profile.change",
+    "name": "Customer Profile Change Request",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.mobile.change",
+    "name": "Mobile Number Change / Verification",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.email.change",
+    "name": "Email Change / Verification",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.address.change",
+    "name": "Address Change",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.signature.change",
+    "name": "Signature Change / Update",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.nominee.change",
+    "name": "Nominee Change",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.rekyc",
+    "name": "Re-KYC / KYC Expiry Review",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.dormant.reactivate",
+    "name": "Dormant Account Reactivation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.deceased.claim",
+    "name": "Deceased Member / Account Claim",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.successor.settlement",
+    "name": "Nominee / Legal Heir Settlement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.member.exit",
+    "name": "Member Exit / Share Settlement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "lifecycle.audit",
+    "name": "Customer Lifecycle Change Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.dashboard",
+    "name": "NPA / Recovery Dashboard",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.dpd",
+    "name": "DPD / Overdue Ageing Buckets",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.npa.classification",
+    "name": "NPA / Asset Classification Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.agent.assignment",
+    "name": "Recovery Agent / Officer Assignment",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.followup",
+    "name": "Recovery Follow-Up / Visit Log",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.promise",
+    "name": "Promise-to-Pay Tracking",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.notice",
+    "name": "Recovery Notice / Communication",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.settlement",
+    "name": "Loan Settlement / OTS Workflow",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.writeoff",
+    "name": "Write-Off / Recovery-after-Write-Off Control",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.provision",
+    "name": "Provisioning Rule / Report",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.legal",
+    "name": "Legal Recovery Case Tracking",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "recovery.audit",
+    "name": "Recovery / NPA Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.hub",
+    "name": "Document Management System",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.upload",
+    "name": "Secure Document Upload / Scan",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.category",
+    "name": "Document Category / Type Master",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.version",
+    "name": "Document Version / Replacement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.expiry",
+    "name": "Document Expiry / Renewal Alerts",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.customer",
+    "name": "Customer / Member Documents",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.loan",
+    "name": "Loan / Gold Loan Documents",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.agreement",
+    "name": "Agreement / Sanction Document Archive",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.search",
+    "name": "Document Search / Filter",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.retention",
+    "name": "Document Retention / Disposal Control",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "dms.audit",
+    "name": "Document Access / Change Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.hub",
+    "name": "Certificates & Statements",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.balance",
+    "name": "Balance Certificate",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.interest",
+    "name": "Interest Certificate",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.loan.statement",
+    "name": "Loan Statement / Account Extract",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.fd",
+    "name": "FD Certificate / Advice",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.rd",
+    "name": "RD Certificate / Statement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.noc",
+    "name": "Loan Closure NOC / No-Due Certificate",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.consolidated",
+    "name": "Customer Consolidated Statement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.share",
+    "name": "Member Share Certificate / Statement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "certificate.pdf",
+    "name": "Certificate PDF / Verification",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "suspense.hub",
+    "name": "Suspense / Unidentified Credit Management",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "suspense.unidentified",
+    "name": "Unidentified Credit / Payment Parking",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "suspense.match",
+    "name": "Suspense Matching / Customer Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "suspense.release",
+    "name": "Suspense Release / Final Posting",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "correction.wrong.account",
+    "name": "Wrong Account Posting Correction",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "correction.amount",
+    "name": "Wrong Amount Correction",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "correction.backdated",
+    "name": "Back-Dated Correction Request",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "correction.reversal",
+    "name": "Correction Reversal / Re-Post",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "correction.makerchecker",
+    "name": "Correction Maker-Checker Approval",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "correction.audit",
+    "name": "Correction / Suspense Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.master",
+    "name": "TDS / Withholding Tax Rule Master",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.customer.status",
+    "name": "Customer Tax / PAN Status",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.deposit.interest",
+    "name": "Deposit Interest TDS Calculation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.deduction",
+    "name": "TDS Deduction / Ledger Posting",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.threshold",
+    "name": "TDS Threshold / Exemption Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.certificate",
+    "name": "TDS Certificate / Tax Statement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.report",
+    "name": "TDS / Tax Reports",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "tds.reversal",
+    "name": "TDS Adjustment / Reversal",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.hub",
+    "name": "Inter-Branch Accounting",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.transfer",
+    "name": "Inter-Branch Transfer / Posting",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.cash",
+    "name": "Inter-Branch Cash Movement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.gl",
+    "name": "Inter-Branch GL / Due-To Due-From",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.pending",
+    "name": "Inter-Branch Pending Items",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.settlement",
+    "name": "Inter-Branch Settlement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.reconcile",
+    "name": "Inter-Branch Reconciliation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "interbranch.audit",
+    "name": "Inter-Branch Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.review",
+    "name": "User Access Review Dashboard",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.inactive",
+    "name": "Inactive / Dormant User Review",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.transfer",
+    "name": "Transferred / Resigned Staff Access Closure",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.privilege",
+    "name": "Privilege / High-Risk Role Review",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.branch.scope",
+    "name": "Branch Scope Access Review",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.certification",
+    "name": "Periodic Access Certification",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.emergency",
+    "name": "Emergency / Break-Glass Access Review",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "access.report",
+    "name": "User Access Review Report",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "notice.board",
+    "name": "Admin Notice / Customer Broadcast",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "job.scheduler",
+    "name": "Batch Job Scheduler / Job Monitor",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "job.failed",
+    "name": "Failed Batch Job / Retry Queue",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "config.version",
+    "name": "Configuration Version / Effective Date Control",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "config.change.audit",
+    "name": "Configuration Change Audit",
+    "implementation": "EXECUTABLE_MAKER_CHECKER_WORKFLOW"
+  },
+  {
+    "service_id": "fraud.dashboard",
+    "name": "Fraud Monitoring Dashboard",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "fraud.rules",
+    "name": "Transaction Fraud / Velocity Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "fraud.device",
+    "name": "Device / IP / Login Risk Monitoring",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "fraud.case",
+    "name": "Fraud Alert / Case Management",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "fraud.block",
+    "name": "Fraud Hold / Step-Up / Block Workflow",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "fraud.audit",
+    "name": "Fraud Investigation Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "compliance.pep",
+    "name": "PEP Screening",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "compliance.sanctions",
+    "name": "Sanctions / Watchlist Screening",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "compliance.adverse",
+    "name": "Adverse / Risk Screening",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "compliance.case",
+    "name": "Compliance Case Management",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "compliance.calendar",
+    "name": "Compliance / Statutory Calendar",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "compliance.returns",
+    "name": "Regulatory / Statutory Returns",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "compliance.export",
+    "name": "Compliance Report / Export",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "bureau.hub",
+    "name": "Credit Bureau / CIBIL Integration",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "bureau.consent",
+    "name": "Credit Bureau Consent",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "bureau.fetch",
+    "name": "Credit Report / Score Fetch",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "bureau.loan.rule",
+    "name": "Bureau Score Loan Eligibility Rules",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "bureau.audit",
+    "name": "Credit Bureau Access Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "finance.balance.sheet",
+    "name": "Balance Sheet",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "finance.profit.loss",
+    "name": "Profit & Loss / Income Statement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "finance.cashflow",
+    "name": "Cash Flow Statement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "finance.gl.schedule",
+    "name": "GL Schedules / Financial Statement Mapping",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "finance.period.compare",
+    "name": "Period / Branch Financial Comparison",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "liquidity.dashboard",
+    "name": "Liquidity / Cash Position Dashboard",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "liquidity.alm",
+    "name": "Asset Liability Management / Maturity Buckets",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "liquidity.gap",
+    "name": "Liquidity Gap / Maturity Mismatch Report",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "card.hub",
+    "name": "ATM / Debit Card Management",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "card.issue",
+    "name": "Card Issue / Link to Account",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "card.pin",
+    "name": "Card PIN Set / Reset Workflow",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "card.hotlist",
+    "name": "Card Hotlist / Block / Unblock",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "card.limits",
+    "name": "ATM / POS / Card Limits",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "card.transaction",
+    "name": "ATM / Card Transaction Inquiry",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "card.dispute",
+    "name": "ATM / Card Dispute / Failed Cash Claim",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "card.reconcile",
+    "name": "ATM / Card Reconciliation",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "beneficiary.cooling",
+    "name": "Beneficiary Cooling Period / Activation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "payment.cutoff",
+    "name": "NEFT / RTGS / IMPS Cut-off & Availability Rules",
+    "implementation": "EXTERNAL_CONNECTOR_MOCK_UAT__REAL_CREDENTIALS_PENDING"
+  },
+  {
+    "service_id": "payment.rail.status",
+    "name": "Payment Rail Availability / Maintenance Status",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "payment.limit.matrix",
+    "name": "Channel / Rail / Customer Limit Matrix",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "cheque.positive.pay",
+    "name": "Cheque Positive Pay / Confirmation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.lien",
+    "name": "FD / Deposit Lien Marking",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.loan.against",
+    "name": "Loan Against FD / Deposit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.unclaimed",
+    "name": "Unclaimed / Inoperative Deposit Register",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "deposit.unclaimed.claim",
+    "name": "Unclaimed Deposit Claim / Reactivation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "gold.overdue",
+    "name": "Gold Loan Overdue / LTV Breach Monitoring",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "gold.notice",
+    "name": "Gold Loan Notice / Reminder",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "gold.auction",
+    "name": "Gold Loan Auction Workflow",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "gold.auction.settlement",
+    "name": "Gold Auction Proceeds / Surplus Settlement",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "gold.auction.audit",
+    "name": "Gold Auction Audit Trail",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "data.export",
+    "name": "Controlled Customer / Account Data Export",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "data.archive",
+    "name": "Data Archive / Cold Storage",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "data.purge",
+    "name": "Retention-Based Data Purge / Disposal",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "data.mask",
+    "name": "Non-Production Data Masking",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "data.audit",
+    "name": "Data Export / Archive / Purge Audit",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "ops.observability",
+    "name": "Observability Dashboard",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "ops.metrics",
+    "name": "System Metrics / Capacity Monitoring",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "ops.logs",
+    "name": "Central Logs / Search",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "ops.traces",
+    "name": "Distributed Trace / Correlation Search",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "ops.incident",
+    "name": "Incident Management / Severity Workflow",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "ops.maintenance",
+    "name": "Maintenance Mode / Customer Notice",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "ops.feature.flags",
+    "name": "Feature Flags / Controlled Rollout",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "bcp.plan",
+    "name": "Business Continuity / BCP Plan",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "bcp.rpo.rto",
+    "name": "RPO / RTO Configuration & Evidence",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "bcp.dr.failover",
+    "name": "DR Failover / Failback Runbook",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.key.rotation",
+    "name": "Encryption Key Rotation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  },
+  {
+    "service_id": "security.cert.rotation",
+    "name": "TLS / mTLS Certificate Rotation",
+    "implementation": "EXECUTABLE_DOMAIN_WORKFLOW"
+  }
+]

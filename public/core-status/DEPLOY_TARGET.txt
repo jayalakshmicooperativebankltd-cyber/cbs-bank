@@ -1,0 +1,4 @@
+Portal: Core Status
+Public URL: https://corestatus.jlkcbank.in/
+Central API: https://centralcore.jlkcbank.in
+Set environment: CBS_API_BASE=https://centralcore.jlkcbank.in
