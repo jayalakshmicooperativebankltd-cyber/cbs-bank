@@ -77,12 +77,35 @@ const r=await api('/api/super-admin/virtual-accounts/'+b.dataset.vaApprove+'/app
   if(name==='bank-reconciliation'||name==='cam-recon'){const f=qs('#cam-recon-filters');const q=f?new URLSearchParams([...new FormData(f)].filter(([,v])=>String(v||'').trim())).toString():'';const d=await api('/api/superadmin/cam/reconciliation'+(q?'?'+q:''));const el=qs('#cam-recon-table');if(!el)return;el.innerHTML=table(camData(d),[['Date','created_at'],['Branch','branch_name'],['Ref','source_reference'],['Amount','amount',v=>esc(v)],['External','external_status'],['Ledger','ledger_status'],['Status','status',v=>statusBadge(v)],['Action','id',(_,r)=>`<button class="btn small" data-recon-retry="${Number(r.id)}">Retry Verification</button> <button class="btn small" data-recon-rev="${Number(r.id)}">Mark For Review</button>`]],'No reconciliation items');qsa('[data-recon-retry]',el).forEach(b=>b.addEventListener('click',async()=>{try{await api('/api/superadmin/cam/reconciliation/'+b.dataset.reconRetry+'/retry',{method:'POST',body:'{}'});await loadCam('bank-reconciliation')}catch(e){toast(e.message)}}));qsa('[data-recon-rev]',el).forEach(b=>b.addEventListener('click',async()=>{try{await api('/api/superadmin/cam/reconciliation/'+b.dataset.reconRev+'/resolve',{method:'POST',body:JSON.stringify({status:'REVIEW',note:camNote(true)})});await loadCam('bank-reconciliation')}catch(e){toast(e.message)}}));return}
   if(name==='customer-audit'||name==='cam-audit'){const el=qs('#cam-audit-table');if(!el)return;const rows=camData(await api('/api/superadmin/cam/audit'));el.innerHTML=table(rows,[['When','created_at'],['User','actor_username'],['Role','actor_role'],['Action','action'],['Type','entity_type'],['ID','entity_id'],['Details','details',v=>esc(typeof v==='string'?v:JSON.stringify(v||''))]],'No customer audit events')}
 }
+function kycCss(){if(document.getElementById('kyc-css'))return;const st=document.createElement('style');st.id='kyc-css';st.textContent=`
+.kyc-card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:20px;max-width:760px}
+.kyc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid #eef0f3}
+.kyc-head h3{margin:2px 0 2px;font-size:20px}.kyc-eyebrow{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#667085}.kyc-sub{margin:0;color:#667085;font-size:13px}
+.kyc-chip{font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ecfdf3;color:#067647;white-space:nowrap}.kyc-chip.warn{background:#fffaeb;color:#b54708}
+.kyc-sec{padding:16px 0;border-bottom:1px solid #eef0f3}.kyc-sec h4{margin:0 0 10px;font-size:13px;color:#344054}
+.kyc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kyc-kv{background:#f8fafc;border-radius:10px;padding:10px 12px}.kyc-kv span{display:block;font-size:12px;color:#667085}.kyc-kv b{font-size:14px;word-break:break-word}
+.kyc-docs{list-style:none;margin:0;padding:0;display:grid;gap:8px}.kyc-docs li{display:flex;align-items:center;gap:10px;border:1px solid #eef0f3;border-radius:10px;padding:10px 12px}
+.kyc-docs li>span:nth-child(2){flex:1}.kyc-docs small{display:block;color:#667085}.kyc-doc-ic{font-size:18px}
+.kyc-empty{margin:0;padding:12px;border:1px dashed #d0d5dd;border-radius:10px;color:#667085;font-size:13px}
+.kyc-remark{margin-top:10px;background:#f8fafc;border-radius:10px;padding:10px 12px}.kyc-remark span{font-size:12px;color:#667085}.kyc-remark p{margin:4px 0 0}
+.kyc-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-top:16px}
+@media(max-width:600px){.kyc-actions .btn{flex:1 1 100%}}`;document.head.appendChild(st)}
 async function openKyc(id){
   try{
     const d=await api('/api/superadmin/cam/kyc/'+id);
     const box=qs('#cam-kyc-detail');if(!box)return;box.classList.remove('hidden');
     const docs=asList(d.documents).map(x=>`<div>${esc(x.document_type)} · ${esc(x.file_name||x.document_ref)} · ${esc(x.status||'')}</div>`).join('')||'<div class="note">No files uploaded yet. Branch remarks still apply.</div>';
-    box.innerHTML=`<h3>KYC APPROVAL</h3><p><b>${esc(d.name||'')}</b><br>CIF ${esc(d.cif||'')} · Branch ${esc(d.branch_name||'')}<br>Mobile ${esc(d.mobile||'')} · PAN ${esc(d.pan_masked||d.pan||'-')}</p><p>Identity / Address documents</p>${docs}<p>Branch Verified By: ${esc(d.branch_verified_by_name||d.kyc_verified_by||'-')}<br>Verification Date: ${esc(d.kyc_verified_at||'-')}<br>Branch Remarks: ${esc(d.kyc_branch_remarks||'-')}</p><div class="toolbar"><button class="btn" data-kyc-dec="RETURN">Return For Correction</button><button class="btn danger" data-kyc-dec="REJECT">Reject</button><button class="btn green" data-kyc-dec="APPROVE">Approve KYC</button></div>`;
+    kycCss();
+    const kv=(k,v)=>`<div class="kyc-kv"><span>${esc(k)}</span><b>${esc(v||'-')}</b></div>`;
+    const docList=asList(d.documents).map(x=>`<li><span class="kyc-doc-ic">📄</span><span><b>${esc(x.document_type||'Document')}</b><small>${esc(x.file_name||x.document_ref||'')}</small></span><em class="kyc-chip">${esc(x.status||'UPLOADED')}</em></li>`).join('');
+    box.innerHTML=`<div class="kyc-card">
+      <div class="kyc-head"><div><p class="kyc-eyebrow">KYC approval</p><h3>${esc(d.name||'')}</h3><p class="kyc-sub">CIF ${esc(d.cif||'')}</p></div><em class="kyc-chip warn">Awaiting final approval</em></div>
+      <div class="kyc-sec"><h4>Customer details</h4><div class="kyc-grid">${kv('Branch',d.branch_name)}${kv('Mobile',d.mobile)}${kv('PAN',d.pan_masked||d.pan)}${kv('CIF',d.cif)}</div></div>
+      <div class="kyc-sec"><h4>Identity / address documents</h4>${docList?`<ul class="kyc-docs">${docList}</ul>`:'<p class="kyc-empty">No files uploaded. Branch verification remarks apply.</p>'}</div>
+      <div class="kyc-sec"><h4>Branch verification</h4><div class="kyc-grid">${kv('Verified by',d.branch_verified_by_name||d.kyc_verified_by)}${kv('Verified on',d.kyc_verified_at)}</div><div class="kyc-remark"><span>Remarks</span><p>${esc(d.kyc_branch_remarks||'-')}</p></div></div>
+      <div class="kyc-actions"><button class="btn" data-kyc-dec="RETURN">Return for correction</button><button class="btn danger" data-kyc-dec="REJECT">Reject</button><button class="btn green" data-kyc-dec="APPROVE">Approve KYC</button></div>
+    </div>`;
     qsa('[data-kyc-dec]',box).forEach(b=>b.addEventListener('click',async()=>{try{await camDecide('/api/super-admin/kyc/'+id+'/decision',b.dataset.kycDec,b.dataset.kycDec!=='APPROVE');toast('KYC '+b.dataset.kycDec);box.classList.add('hidden');await loadCam('kyc-approvals')}catch(e){toast(e.message)}}));
   }catch(e){toast(e.message)}
 }

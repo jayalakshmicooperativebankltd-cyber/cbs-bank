@@ -27,3 +27,8 @@ database.sql
 local.properties
 *.keystore
 *.jks
+
+# c12
+*.orig
+*.c11.orig
+STAGING_ENV_TEMPLATE.txt

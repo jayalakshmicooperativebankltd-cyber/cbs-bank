@@ -80,13 +80,14 @@ async function customerRplTargets(){
 }
 async function customerRplList(){const el=qs('#customer-rpl-list');if(!el)return;try{const rows=await api('/api/customer/razorpay/payment-links');el.innerHTML=table(rows,[['Reference','reference_id'],['Target','target_type'],['Amount','amount',v=>money(v)],['Status','status',v=>statusBadge(v)],['CBS Reference','ledger_reference']],'No payment links created')}catch(e){el.textContent=e.message}}
 // Pull-and-post: ask Razorpay whether each unpaid link was paid, post it, then refresh balances.
+function rplStamp(){const b=qs('#customer-rpl-refresh');if(!b)return;let t=qs('#customer-rpl-stamp');if(!t){t=document.createElement('small');t.id='customer-rpl-stamp';t.style.cssText='margin-left:12px;color:#667085';b.insertAdjacentElement('afterend',t)}t.textContent='Last refreshed: '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 async function customerRplRefresh(){
  const btn=qs('#customer-rpl-refresh');if(btn)btn.disabled=true;
  try{const rows=await api('/api/customer/razorpay/payment-links');const pending=rows.filter(r=>r.status==='CREATED');let posted=0;
   for(const r of pending){try{const res=await api('/api/customer/razorpay/payment-links/'+Number(r.id)+'/reconcile',{method:'POST'});if(res&&res.status==='POSTED')posted++;}catch(e){}}
   await customerRplList();
   if(posted>0){toast(posted+' payment(s) confirmed and credited');try{await load()}catch(e){}}else{toast('No new confirmed payments yet')}
- }catch(e){toast(e.message)}finally{if(btn)btn.disabled=false}
+ }catch(e){toast(e.message)}finally{if(btn)btn.disabled=false;rplStamp()}
 }
 // Razorpay Standard Checkout: create an order and share a /pay link that opens the native payment modal.
 async function customerRplCheckout(){
@@ -282,6 +283,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  qsa('[data-nav="va-payments"]').forEach(b=>b.addEventListener('click',()=>loadVaPayments()));
  qs('#vap-refresh')?.addEventListener('click',()=>loadVaPayments());
  if(location.hash==='#va-payments')setTimeout(()=>{if(token())loadVaPayments()},800);
+ if(location.hash==='#pay-link')setTimeout(()=>{if(token()){customerRplTargets();customerRplList()}},800);
 });
 
 // changes11: full-screen loader from "Secure Sign In" until the dashboard data has loaded.

@@ -32,6 +32,18 @@ label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px}
 .sm{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
 .in{width:100%;font-size:16px;padding:11px 12px;border:1px solid #d0d5dd;border-radius:10px}
 #payer-err{font-size:13px;margin:10px 0 0;min-height:1em}
+.rcpt{text-align:center}
+.tick{width:72px;height:72px;margin:4px auto 12px;border-radius:50%;background:#e7f6ec;display:flex;align-items:center;justify-content:center;animation:pop .35s ease-out}
+.tick svg{width:40px;height:40px;stroke:var(--ok);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.rh{font-size:20px;font-weight:700;color:var(--ok);margin:0}
+.rs{font-size:13px;color:var(--muted);margin:4px 0 0}
+.ramt{font-size:36px;font-weight:800;margin:16px 0 14px}
+.rbox{text-align:left;background:#f8fafc;border:1px solid #eef0f3;border-radius:12px;padding:4px 14px}
+.rbox .row{border-top:1px solid #eef0f3}.rbox .row:first-child{border-top:0}
+.rbox .row span:last-child{color:var(--ink);font-weight:600;text-align:right;word-break:break-all;margin-left:12px}
+.btn2{display:inline-block;width:100%;margin-top:10px;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+@media print{body{background:#fff}.card{box-shadow:none}.noprint{display:none!important}}
 </style>
 </head>
 <body>
@@ -104,7 +116,20 @@ function formatZjmacsVirtualAccount(v){v=String(v||'').trim().toUpperCase().repl
               }).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
                 .then(function(result){
                   if(result.ok && result.j.status==='POSTED'){
-                    body.innerHTML='<p class="ok">Payment successful. Your account has been credited.</p>';
+                    var when=new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+                    var va=formatZjmacsVirtualAccount(d.virtual_account_display||d.account_no)||'';
+                    body.innerHTML='<div class="rcpt"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
+                      '<p class="rh">Payment successful</p><p class="rs">Amount credited to the account</p>'+
+                      '<div class="ramt">₹'+esc((Number(d2.amount)/100).toFixed(2))+'</div><div class="rbox">'+
+                      '<div class="row"><span>Paid to</span><span>'+esc(d.customer_name||'Current Account')+'</span></div>'+
+                      (va?'<div class="row"><span>Account</span><span>'+esc(va)+'</span></div>':'')+
+                      '<div class="row"><span>Paid by</span><span>'+esc(who)+'</span></div>'+
+                      '<div class="row"><span>Date &amp; time</span><span>'+esc(when)+'</span></div>'+
+                      '<div class="row"><span>Payment ID</span><span>'+esc(resp.razorpay_payment_id||'')+'</span></div>'+
+                      (result.j.reference?'<div class="row"><span>Reference</span><span>'+esc(result.j.reference)+'</span></div>':'')+
+                      '</div><button class="btn noprint" id="rcpt-print">Download / Print receipt</button><button class="btn2 noprint" id="rcpt-close">Done</button></div>';
+                    document.getElementById('rcpt-print').addEventListener('click',function(){window.print()});
+                    document.getElementById('rcpt-close').addEventListener('click',function(){try{window.close()}catch(e){}setTimeout(function(){var c=document.getElementById('card');if(c)c.innerHTML='<div class="rcpt"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p class="rh">All done</p><p class="rs">You can close this window now.</p></div>'},200)});var ft=document.querySelector('#card > p.sm:last-child');if(ft)ft.style.display='none';
                   }
                 }).catch(function(){ /* The verified webhook can still confirm the payment. */ });
             },

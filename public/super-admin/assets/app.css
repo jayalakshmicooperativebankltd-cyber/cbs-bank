@@ -34,3 +34,21 @@ a{color:inherit}.hidden{display:none!important}.container{width:min(1440px,94vw)
 .party-card .frow-ctl input{width:100%;min-width:0}
 @media(max-width:640px){.frow{grid-template-columns:1fr;gap:6px}.frow>label{justify-self:start;text-align:left}.frow-ctl{width:100%}}
 
+
+/* c12 pw-helper */
+.pwh-wrap{position:relative;display:block}.pwh-wrap>input{width:100%;padding-right:42px!important}.pwh-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#667085;cursor:pointer;padding:6px;line-height:0;border-radius:6px}.pwh-eye:hover{color:#0b1020;background:#f2f4f7}.pwh-eye:focus-visible{outline:2px solid #1f6feb}.pwh-msg{display:block;font-size:12px;margin-top:4px;min-height:1em}.pwh-msg.ok{color:#16a34a}.pwh-msg.bad{color:#b42318}
+/* c12 kyc */
+
+.kyc-card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:20px;max-width:760px}
+.kyc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid #eef0f3}
+.kyc-head h3{margin:2px 0 2px;font-size:20px}.kyc-eyebrow{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#667085}.kyc-sub{margin:0;color:#667085;font-size:13px}
+.kyc-chip{font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ecfdf3;color:#067647;white-space:nowrap}.kyc-chip.warn{background:#fffaeb;color:#b54708}
+.kyc-sec{padding:16px 0;border-bottom:1px solid #eef0f3}.kyc-sec h4{margin:0 0 10px;font-size:13px;color:#344054}
+.kyc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kyc-kv{background:#f8fafc;border-radius:10px;padding:10px 12px}.kyc-kv span{display:block;font-size:12px;color:#667085}.kyc-kv b{font-size:14px;word-break:break-word}
+.kyc-docs{list-style:none;margin:0;padding:0;display:grid;gap:8px}.kyc-docs li{display:flex;align-items:center;gap:10px;border:1px solid #eef0f3;border-radius:10px;padding:10px 12px}
+.kyc-docs li>span:nth-child(2){flex:1}.kyc-docs small{display:block;color:#667085}.kyc-doc-ic{font-size:18px}
+.kyc-empty{margin:0;padding:12px;border:1px dashed #d0d5dd;border-radius:10px;color:#667085;font-size:13px}
+.kyc-remark{margin-top:10px;background:#f8fafc;border-radius:10px;padding:10px 12px}.kyc-remark span{font-size:12px;color:#667085}.kyc-remark p{margin:4px 0 0}
+.kyc-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-top:16px}
+@media(max-width:600px){.kyc-actions .btn{flex:1 1 100%}}

@@ -94,3 +94,6 @@ a{color:inherit}.hidden{display:none!important}.container{width:min(1440px,94vw)
 .alloc-summary{margin-top:8px;font-weight:600}.alloc-summary.ok{color:#0a7a4b}.alloc-summary.bad{color:#b45309}
 
 .loan-filter{display:flex;align-items:center;gap:10px;margin:8px 0}.loan-filter select{max-width:280px}
+
+/* c12 pw-helper */
+.pwh-wrap{position:relative;display:block}.pwh-wrap>input{width:100%;padding-right:42px!important}.pwh-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#667085;cursor:pointer;padding:6px;line-height:0;border-radius:6px}.pwh-eye:hover{color:#0b1020;background:#f2f4f7}.pwh-eye:focus-visible{outline:2px solid #1f6feb}.pwh-msg{display:block;font-size:12px;margin-top:4px;min-height:1em}.pwh-msg.ok{color:#16a34a}.pwh-msg.bad{color:#b42318}
