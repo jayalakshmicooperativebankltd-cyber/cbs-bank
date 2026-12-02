@@ -58,3 +58,13 @@ Backups of old files: *.c11.orig next to each changed file.
 - Never touch/share local .env or root zips (live keys).
 - Never deploy centralcore files into collections.
 - Additive only. Staging first. Backup first.
+
+## 6. Update 2026-12-02
+- LIVE webhook (collections.jlkcbank.in/webhook/razorpay.php) was 401 "invalid signature" from ~1 Dec 4 PM to 2 Dec 11:16 AM. Dashboard secret did not match collections .env. Fix: deleted old webhook, created new one (all 55 events) with secret pasted from .env. Now 200 ok. Old webhook deleted.
+- Money check: pay_U6kIz5soqSL1yT (Rs 200, 1 Dec) = centralcore razorpay_orders id 81 PAID. pay_U6QDHdRJx1UjLm (Rs 200, 30 Nov) = id 79 PAID. No loss. Live payments credit via centralcore confirm; collections only logs.
+- Live CBS DB = pimfi131_cbs_jlkc_bankk. Collections DB = pimfi131_jlk_gateway (no reconcile script; do NOT run tools/expire_orders.php blindly).
+- Razorpay MID shared with Yeedipay (yeedipay test webhook on same account).
+- Staging: webhook secret placeholder replaced. Ran database/collection_api_v1.sql (collection_api_clients was missing on staging only; live already has it).
+- Vendor: tickets 22183156 (ZJMACS link) + 22185646 (webhook details). IndusInd (Prasanth): ZJMACS = VA, webhook, LIVE ONLY. Razorpay still checking.
+- Code gap (c13, build after real payload): reconciler maps by our own rzp va_ id and digits-only VA number. Bank-made ZJMACS VAs (letters) will go to SUSPENSE. Need match by receivers[].account_number -> member IEC number.
+- va_test.php: removed from live collections (URL returns 404) on 2026-12-02.
