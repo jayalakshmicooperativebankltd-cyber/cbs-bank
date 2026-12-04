@@ -33,6 +33,9 @@ final class RazorpaySmartCollectReconciler {
         if (($payment['currency'] ?? '') !== 'INR') {
             throw new \UnexpectedValueException('Payment currency is not INR');
         }
+        if (!SmartCollectReceivers::methodAllowed($payment['method'] ?? null)) {
+            throw new \UnexpectedValueException('Payment method is not UPI or bank transfer');
+        }
         $amount = $payment['amount'] ?? null;
         if (!is_int($amount) || $amount <= 0 || $amount > 1000000000000) {
             throw new \UnexpectedValueException('Payment amount in paise is invalid');
@@ -52,9 +55,8 @@ final class RazorpaySmartCollectReconciler {
             throw new \UnexpectedValueException('Provider payment VA does not match fetched VA');
         }
         $acquirer = is_array($payment['acquirer_data'] ?? null) ? $payment['acquirer_data'] : [];
-        $utr = trim((string) ($acquirer['rrn'] ?? $acquirer['upi_transaction_id'] ??
-            $acquirer['bank_transaction_id'] ?? $id));
-        if ($utr === '') $utr = $id;
+        $ref = SmartCollectReceivers::reference($payment);
+        $utr = $ref['reference'];
         // This is the ONLY target identifier: the CBS-controlled, provider-issued VA mapping.
         // Never import QR notes, customer id, amount or account numbers from a payer.
         return [
@@ -66,6 +68,7 @@ final class RazorpaySmartCollectReconciler {
             'rrn' => substr($utr, 0, 100),
             'virtual_account' => $vaNumber,
             'razorpay_virtual_account_id' => $vaId,
+            'method' => $ref['method'], 'payer_vpa' => $ref['payer_vpa'],
         ];
     }
 

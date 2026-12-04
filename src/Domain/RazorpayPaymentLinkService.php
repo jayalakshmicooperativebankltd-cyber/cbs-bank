@@ -156,7 +156,12 @@ final class RazorpayPaymentLinkService {
         self::enabled();
         $linkId=(string)$event['link_id'];
         $row=$this->db->fetchOne('SELECT * FROM razorpay_payment_links WHERE provider_link_id=?',[$linkId]);
-        if(!$row)throw new HttpException(503,'Unknown payment link; retry after CBS link registration');
+        if(!$row){
+            // Link created outside CBS: park once for review (idempotent on payment id), ack 200, never credit.
+            $pid=(string)($event['payment_id']??'')?:$linkId;
+            (new RazorpayVaExceptions($this->db))->record('UNKNOWN_LINK',$pid,$pid,null,(int)($event['amount_paise']??0),substr('Unknown payment link '.$linkId.' ref '.(string)($event['reference_id']??''),0,500));
+            return ['status'=>'PARKED_UNKNOWN_LINK','link_id'=>$linkId];
+        }
         if(!RazorpayLinkPolicy::sameLink($event,$row))throw new HttpException(422,'Payment Link reference / amount mismatch');
         try {
             $posted=$this->db->transaction(function()use($linkId,$event){

@@ -19,10 +19,10 @@ final class RazorpayVirtualAccountService {
     }
 
     /** Provider payload sent to POST /v1/virtual_accounts. Pure function: no I/O. */
-    public static function buildPayload(array $account, int $branchId): array {
+    public static function buildPayload(array $account, int $branchId, bool $withVpa = false): array {
         $accountNo = (string) $account['account_no'];
         return [
-            'receivers'   => ['types' => ['bank_account']],
+            'receivers'   => ['types' => SmartCollectReceivers::receiverTypes($withVpa)],
             'description' => 'CBS ' . $accountNo,
             'notes'       => [
                 'cbs_account_no' => $accountNo,
@@ -41,13 +41,14 @@ final class RazorpayVirtualAccountService {
         if (!preg_match('/^va_[A-Za-z0-9]{8,70}$/D', $id)) {
             throw new HttpException(502, 'Provider virtual account ID missing');
         }
-        $receiver = is_array($resp['receivers'][0] ?? null) ? $resp['receivers'][0] : [];
+        $rc = SmartCollectReceivers::fromVa($resp);
+        $receiver = ['account_number' => $rc['account_numbers'][0] ?? '', 'ifsc' => $rc['ifsc'] ?? ''];
         $number = trim((string) ($receiver['account_number'] ?? ''));
         if (!preg_match('/^[0-9]{6,40}$/D', $number)) {
             throw new HttpException(502, 'Provider virtual account number missing');
         }
         $ifsc = strtoupper(trim((string) ($receiver['ifsc'] ?? '')));
-        return ['rzp_va_id' => $id, 'va_account_number' => $number, 'ifsc' => $ifsc !== '' ? $ifsc : null];
+        return ['rzp_va_id' => $id, 'va_account_number' => $number, 'ifsc' => $ifsc !== '' ? $ifsc : null, 'vpa_address' => $rc['vpa']];
     }
 
     /** Create (or return the existing) virtual account for a CBS Savings/Current account. Super Admin only. */
@@ -91,7 +92,7 @@ final class RazorpayVirtualAccountService {
         }
 
         try {
-            $resp = $this->api->createVirtualAccount(self::buildPayload($a, (int) $a['branch_id']));
+            $resp = $this->api->createVirtualAccount(self::buildPayload($a, (int) $a['branch_id'], RazorpaySettings::bool('RAZORPAY_VA_VPA_ENABLED', false)));
             $parsed = self::parseProviderResponse($resp);
         } catch (HttpException $e) {
             // Provider call failed: release the reservation so an operator can retry.
@@ -103,6 +104,8 @@ final class RazorpayVirtualAccountService {
             "UPDATE razorpay_virtual_accounts SET status='ACTIVE',rzp_va_id=?,va_account_number=?,ifsc=?,error_code=NULL WHERE id=?",
             [$parsed['rzp_va_id'], $parsed['va_account_number'], $parsed['ifsc'], $rowId]
         );
+        // Needs database/smart_collect_vpa_v1.sql; only written when the provider returned a VPA (flag on).
+        if ($parsed['vpa_address'] !== null) $this->db->execute('UPDATE razorpay_virtual_accounts SET vpa_address=? WHERE id=?', [$parsed['vpa_address'], $rowId]);
         return self::publicView($this->db->fetchOne('SELECT * FROM razorpay_virtual_accounts WHERE id=?', [$rowId]));
     }
 
@@ -135,6 +138,23 @@ final class RazorpayVirtualAccountService {
             return null;
         }
         return $row;
+    }
+
+    /** Owner-only data for the shop poster. vpa is null until Smart Collect issues one (poster then shows "activation pending"). */
+    public function posterInfo(int $accountId, array $user): array {
+        if (($user['role'] ?? '') !== 'CUSTOMER') throw new HttpException(403, 'Customer login required');
+        $a = $this->db->fetchOne("SELECT a.account_no,c.name FROM accounts a JOIN customers c ON c.id=a.customer_id WHERE a.id=? AND a.customer_id=? AND a.status='ACTIVE' AND UPPER(a.account_type) IN ('SAVING','SAVINGS')", [$accountId, (int) ($user['customer_id'] ?? 0)]);
+        if (!$a) throw new HttpException(404, 'Active Savings account not found');
+        try { $v = $this->db->fetchOne("SELECT vpa_address FROM razorpay_virtual_accounts WHERE account_id=? AND status='ACTIVE'", [$accountId]); } catch (\Throwable) { $v = null; } // column missing before migration
+        return ['name' => (string) $a['name'], 'account_masked' => 'XXXX' . substr((string) $a['account_no'], -4), 'vpa' => $v['vpa_address'] ?? null];
+    }
+
+    /** Printable VPA QR for the customer's OWN Savings/Current VA. Credit still happens only via verified webhook/reconcile. */
+    public function vpaQrSvg(int $accountId, array $user): string {
+        if (($user['role'] ?? '') !== 'CUSTOMER') throw new HttpException(403, 'Customer login required');
+        $m = $this->db->fetchOne("SELECT r.vpa_address,c.name FROM razorpay_virtual_accounts r JOIN accounts a ON a.id=r.account_id JOIN customers c ON c.id=a.customer_id WHERE r.account_id=? AND a.customer_id=? AND r.status='ACTIVE'", [$accountId, (int) ($user['customer_id'] ?? 0)]);
+        if (!$m || empty($m['vpa_address'])) throw new HttpException(404, 'UPI ID not issued for this account');
+        return \Jayalakshmi\Core\QrSvg::svg(SmartCollectReceivers::vpaQrPayload((string) $m['vpa_address'], (string) $m['name']));
     }
 
     private function mappingForAccount(int $accountId): ?array {

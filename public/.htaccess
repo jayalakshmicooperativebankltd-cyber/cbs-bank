@@ -7,14 +7,16 @@ RewriteRule ^favicon\.ico$ customer-web/assets/icon.png [L]
 # Razorpay sends POST to https://collections.jlkcbank.in/ (domain root) — hand off to the verified webhook handler.
 RewriteCond %{REQUEST_METHOD} =POST
 RewriteRule ^$ webhook/razorpay.php [L]
+# c14: always force HTTPS (behind proxy too)
 RewriteCond %{HTTPS} !=on
-RewriteCond %{ENV:FORCE_HTTPS} =true
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]
 <IfModule mod_headers.c>
   Header always unset X-Powered-By
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
 </IfModule>
 <FilesMatch "(^\.env|\.sql$|\.log$|^error_log$|composer\.(json|lock)$)">
   Require all denied

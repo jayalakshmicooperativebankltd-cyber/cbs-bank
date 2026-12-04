@@ -28,6 +28,12 @@ foreach($rows as $r){
     try{
         if(!in_array($code,SmsAlertPolicy::CODES,true) || SmsGateway::templateId($code)===''){
             $state='CONFIG_BLOCKED';
+        }elseif($code==='OTP' && str_starts_with((string)$n['event_key'],'OTP:STAFF')){
+            // c13: Shop Alerts staff OTP. Send only while the staff row is PENDING and its OTP is unexpired.
+            $sid=(int)preg_replace('/\D.*$/','',substr((string)$n['event_key'],9));
+            $st=$sid?$db->fetchOne("SELECT status,otp_expires_at FROM merchant_alert_staff WHERE id=?",[$sid]):null;
+            if(!$st || $st['status']!=='PENDING' || !$st['otp_expires_at'] || strtotime((string)$st['otp_expires_at'].' UTC')<time())$state='EXPIRED';
+            else{$result=$gateway->send((string)$n['target'],(string)$n['message'],$code,(string)$n['event_key']);$state=$result['state'];$http=$result['http'];$ref=$result['reference']??'';}
         }elseif($code==='OTP' && !empty($n['event_key'])){
             $otpRef=substr((string)$n['event_key'],4);
             $otp=$db->fetchOne('SELECT status,expires_at FROM customer_otp_challenges WHERE challenge_ref=?',[$otpRef]);

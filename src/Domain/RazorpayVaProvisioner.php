@@ -30,9 +30,9 @@ final class RazorpayVaProvisioner {
     }
 
     /** Pure: provider payload for non-account targets. Provider notes are informational only; CBS never trusts them. */
-    public static function buildPayload(string $type, array $target): array {
+    public static function buildPayload(string $type, array $target, bool $withVpa = false): array {
         return [
-            'receivers'   => ['types' => ['bank_account']],
+            'receivers'   => ['types' => SmartCollectReceivers::receiverTypes($withVpa)],
             'description' => 'CBS ' . $type . ' ' . (string) $target['target_ref'],
             'notes'       => [
                 'cbs_target_type' => $type,
@@ -130,13 +130,14 @@ final class RazorpayVaProvisioner {
             }
         }
         try {
-            $parsed = RazorpayVirtualAccountService::parseProviderResponse($this->api->createVirtualAccount(self::buildPayload($type, $t)));
+            $parsed = RazorpayVirtualAccountService::parseProviderResponse($this->api->createVirtualAccount(self::buildPayload($type, $t, RazorpaySettings::bool('RAZORPAY_VA_VPA_ENABLED', false))));
         } catch (\Throwable $e) {
             $this->db->execute("UPDATE razorpay_product_virtual_accounts SET status='FAILED',error_code=? WHERE id=?", [substr($e->getMessage(), 0, 200), $rowId]);
             throw $e instanceof HttpException ? $e : new HttpException(502, 'Provider virtual account call failed');
         }
         $this->db->execute("UPDATE razorpay_product_virtual_accounts SET status='ACTIVE',rzp_va_id=?,va_account_number=?,ifsc=?,error_code=NULL WHERE id=?",
             [$parsed['rzp_va_id'], $parsed['va_account_number'], $parsed['ifsc'], $rowId]);
+        if ($parsed['vpa_address'] !== null) $this->db->execute('UPDATE razorpay_product_virtual_accounts SET vpa_address=? WHERE id=?', [$parsed['vpa_address'], $rowId]);
         (new AuditService($this->db))->add($actor['id'] ?? null, 'RAZORPAY_PRODUCT_VA_CREATED', $type, $id, ['rzp_va_id' => $parsed['rzp_va_id'], 'ref' => $t['target_ref']]);
         return self::publicView($this->db->fetchOne('SELECT * FROM razorpay_product_virtual_accounts WHERE id=?', [$rowId]));
     }

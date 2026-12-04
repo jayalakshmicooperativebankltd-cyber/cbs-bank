@@ -158,5 +158,4 @@ Optional profile sync job after UAT:
 ```bash
 php bin/qr_service_job.php
 ```
-
 Schedule only after Super Admin has approved the production QR configuration.

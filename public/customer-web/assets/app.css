@@ -22,4 +22,25 @@ a{color:inherit}.hidden{display:none!important}.container{width:min(1440px,94vw)
 .account-option.active{background:#e7f6ee;color:#087f5b}
 
 /* c12 pw-helper */
-.pwh-wrap{position:relative;display:block}.pwh-wrap>input{width:100%;padding-right:42px!important}.pwh-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#667085;cursor:pointer;padding:6px;line-height:0;border-radius:6px}.pwh-eye:hover{color:#0b1020;background:#f2f4f7}.pwh-eye:focus-visible{outline:2px solid #1f6feb}.pwh-msg{display:block;font-size:12px;margin-top:4px;min-height:1em}.pwh-msg.ok{color:#16a34a}.pwh-msg.bad{color:#b42318}
+.pwh-wrap{position:relative;display:block}.pwh-wrap>input{width:100%;padding-right:42px!important}.pwh-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#667085;cursor:pointer;padding:6px;line-height:0;border-radius:6px}.pwh-eye:hover{color:#0b1020;background:#f2f4f7}.pwh-eye:focus-visible{outline:2px solid #1f6feb}.pwh-msg{display:block;font-size:12px;margin-top:4px;min-height:1em}.pwh-msg.ok{color:#16a34a}.pwh-msg.bad{color:#b42318}/* Shop Alerts panel */
+.sa-away{display:flex;gap:8px;align-items:center;margin:10px 0}
+.sa-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e3e8e5}
+.sa-row .sa-otp{width:90px}
+.sa-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* c13 api-bar */
+.api-bar{display:none;position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;overflow:hidden;background:rgba(31,111,235,.15)}
+.api-bar::before{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:#1f6feb;animation:apibar 1s ease-in-out infinite}
+body.api-busy .api-bar{display:block}body.api-busy{cursor:progress}
+@keyframes apibar{0%{left:-40%}100%{left:100%}}
+@media (prefers-reduced-motion:reduce){.api-bar::before{animation:none;left:0;width:100%;opacity:.6}}
+
+/* c16: classes replacing inline style attributes (CSP) */
+.sty-3ae1f6{margin-top:20px}
+
+/* c16: classes replacing inline style attributes (CSP) */
+.sty-11f804{max-width:260px;width:100%;height:auto;background:#fff;padding:8px}
+.sty-cf40e4{max-width:260px;width:100%;height:auto;background:#fff;padding:8px;border-radius:8px}
+.sty-11163f{border:1px solid #16a34a}
+.sty-0fa614{white-space:pre-wrap;background:#0b1020;color:#e5e7eb;padding:12px;border-radius:8px;overflow:auto}
+.sty-b904f2{max-width:300px;width:100%;height:auto;background:#fff;padding:8px}

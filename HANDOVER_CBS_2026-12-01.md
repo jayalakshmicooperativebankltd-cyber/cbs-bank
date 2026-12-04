@@ -68,3 +68,19 @@ Backups of old files: *.c11.orig next to each changed file.
 - Vendor: tickets 22183156 (ZJMACS link) + 22185646 (webhook details). IndusInd (Prasanth): ZJMACS = VA, webhook, LIVE ONLY. Razorpay still checking.
 - Code gap (c13, build after real payload): reconciler maps by our own rzp va_ id and digits-only VA number. Bank-made ZJMACS VAs (letters) will go to SUSPENSE. Need match by receivers[].account_number -> member IEC number.
 - va_test.php: removed from live collections (URL returns 404) on 2026-12-02.
+
+## 7. Update 2026-12-03
+- Webhook 401s after fix = retries of deleted old webhook (same Razorpay IPs 52.66.75.174 / 52.66.76.63). Stopped 03 Dec 02:56. New webhook all 200. Alert email on webhook: jayalakshmibankltd+1@gmail.com.
+- New bin/alert_watch.php (read-only): paid-not-credited orders, new CBS_ERROR lines, new suspense/VA-review rows. On staging, dry-run OK. Cron every 15 min -> storage/logs/alert_watch.log. ALERT_EMAIL set in staging .env.
+- PHP mail() returns true but Gmail drops it: all jlkcbank.in domains have NO SPF/DKIM/DMARC (cPanel Email Deliverability; DNS hosted outside cPanel). Fix later at registrar (also affects customer emails).
+- TODO tomorrow: turn on Gmail 2-Step (needs phone 0984866xxxx), create App Password "CBS alerts", add SMTP_HOST/PORT/USER/PASSWORD to staging .env, switch alert_watch to Gmail SMTP, test, then live with Karthik OK.
+- Razorpay follow-up email sent 03 Dec (tickets 22183156, 22185646). Ask Prasanth to push from bank side. Escalate if no reply by 04 Dec noon.
+
+## 8. NEW FEATURE (scoping, no code yet): member static QR + soundbox alerts (2026-12-03)
+- CEO approved. Printed static QR per member account (Savings first; Current optional). Payment -> verified credit to CBS account -> sound + message on owner phone. Staff up to 5 (alerts only, OTP-confirmed by mobile, server-enforced max 5), owner "Away" toggle.
+- Rail: Razorpay QR Codes (menu present). UNVERIFIED: no qr_code.* events seen in webhook lists. Run read-only GET /v1/payments/qr_codes on staging. Ask on existing ticket: enable QR API + qr_code.credited on MID TnNhPukwTeeNzX, confirm per-member QRs allowed.
+- RULE: sound only after verified ledger POST. Never on authorized/webhook receipt.
+- Phases: 1 QR print, 2 credit to CBS, 3 owner alert, 4 staff, 5 payout to outside bank (RazorpayX, separate onboarding, maker-checker, NOT in first build).
+- Open: native Android app vs PWA (voice needs native + FCM). Owner+staff alert rule when Away. Savings vs Current policy = CEO/auditor decision.
+- Reuse QrService (provision/printData/svg), qr_profiles, qr_credit_events, BranchSavingsQr. Do not reuse Yeedipay soundbox app (separate product).
+- Live centralcore has no sound_alert code (tables only). Still diff live vs local code before c10-c12 deploy.

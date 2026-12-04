@@ -52,3 +52,15 @@ a{color:inherit}.hidden{display:none!important}.container{width:min(1440px,94vw)
 .kyc-remark{margin-top:10px;background:#f8fafc;border-radius:10px;padding:10px 12px}.kyc-remark span{font-size:12px;color:#667085}.kyc-remark p{margin:4px 0 0}
 .kyc-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-top:16px}
 @media(max-width:600px){.kyc-actions .btn{flex:1 1 100%}}
+/* c13 api-bar */
+.api-bar{display:none;position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;overflow:hidden;background:rgba(31,111,235,.15)}
+.api-bar::before{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:#1f6feb;animation:apibar 1s ease-in-out infinite}
+body.api-busy .api-bar{display:block}body.api-busy{cursor:progress}
+@keyframes apibar{0%{left:-40%}100%{left:100%}}
+@media (prefers-reduced-motion:reduce){.api-bar::before{animation:none;left:0;width:100%;opacity:.6}}
+
+/* c16: classes replacing inline style attributes (CSP) */
+.sty-1b9b41{grid-column:1/-1}
+.sty-e71a9c{width:100%;white-space:normal}
+.sty-f33f8d{border:2px solid #1b6b8a;padding:18px}
+.sty-85b256{white-space:pre-wrap;overflow-wrap:anywhere}

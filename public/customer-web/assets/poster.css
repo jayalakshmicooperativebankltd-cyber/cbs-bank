@@ -1,0 +1,12 @@
+body{margin:0;background:#eef2ef;font-family:system-ui,Arial,sans-serif;color:#0b1020}
+.poster-bar{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px}
+.poster{box-sizing:border-box;width:148mm;min-height:210mm;margin:0 auto 24px;background:#fff;padding:12mm;text-align:center;border:1px solid #cfd8d3}
+.poster-logo{max-width:80%;height:auto;max-height:28mm;object-fit:contain}
+.poster h1{font-size:24pt;margin:8mm 0 2mm}
+.poster-qr{margin:6mm auto;width:90mm;min-height:90mm;display:flex;align-items:center;justify-content:center}
+.poster-qr img{width:90mm;height:90mm}
+.poster-pending{border:2px dashed #667085;padding:10mm;font-size:14pt;color:#475467}
+.poster-scan{font-size:18pt;font-weight:700;margin:2mm 0}
+.poster-vpa{font-size:13pt;word-break:break-all}
+.poster-foot{font-size:8pt;color:#475467;margin-top:10mm}
+@media print{@page{size:A5;margin:0}body{background:#fff}.poster-bar{display:none}.poster{border:0;margin:0;width:148mm;height:210mm}}

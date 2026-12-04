@@ -32,3 +32,8 @@ local.properties
 *.orig
 *.c11.orig
 STAGING_ENV_TEMPLATE.txt
+
+# live diff temp
+_live7/
+live7.tgz
+live_sums.txt

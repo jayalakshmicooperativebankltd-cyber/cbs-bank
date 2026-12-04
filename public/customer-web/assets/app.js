@@ -21,6 +21,7 @@ async function load(){
   const total=accounts.reduce((a,x)=>a+Number(x.balance||0),0);_lastTotal=total;
   qs('#stats').innerHTML=[['Accounts',accounts.length],['Total Balance',money(total)],['Beneficiaries',beneficiaries.length],['Loans',loans.length]].map(x=>`<div class="card stat"><div class="label">${esc(x[0])}</div><div class="value">${esc(x[1])}</div></div>`).join('');
   qs('#accounts-table').innerHTML=table(accounts,[['Virtual Account Number','va_display',(_,r)=>esc(customerVirtualAccount(r))+(r.razorpay_va_number&&r.razorpay_va_ifsc?'<br><small>IFSC '+esc(r.razorpay_va_ifsc)+'</small>':'')],['Type','type'],['Posted balance','balance',v=>money(v)],['Unpaid fees','unpaid_fees',v=>money(v)],['Net after fees','net_after_unpaid_fees',v=>money(v)],['Member loan overdue','loan_overdue',v=>v==null?'—':money(v)],['Savings less loan overdue (display only)','illustrative_net_after_overdue',v=>v==null?'—':money(v)],['Status','status',v=>statusBadge(v)]]);
+  recentTxns(accounts);
   const accountOptions=accounts.map(a=>{const va=customerVirtualAccount(a);return `<option value="${esc(a.account_no)}">${esc(va)} · ${esc(a.type)} · ${money(a.balance)}</option>`}).join('');
   qs('#from-account').innerHTML=accountOptions;qs('#passbook-account').innerHTML=accountOptions;
   qs('#beneficiary').innerHTML=beneficiaries.map(b=>`<option value="${Number(b.id)}">${esc(b.beneficiary_name)} · ${esc(b.beneficiary_type)}</option>`).join('');
@@ -30,7 +31,7 @@ async function load(){
   await loadCustomerProductStatements();
   renderExtras();
 }
-async function loadPassbook(){const no=qs('#passbook-account').value;if(!no)return;try{const p=await api('/api/cms/passbook/'+encodeURIComponent(no));qs('#passbook').innerHTML=`<p>Posted balance ${money(p.account.balance)} · Unpaid fees ${money(p.account.unpaid_fees)} · Net after unpaid fees ${money(p.account.net_after_unpaid_fees)}</p>`+table(p.transactions||[],[['Date','business_date'],['Reference','reference'],['Description','description'],['DR/CR','side'],['Amount','amount',v=>money(v)]],'No passbook entries')+`<h3>Fee and GST ledger (including unpaid)</h3>`+table(p.fee_events||[],[['When','created_at'],['Fee / reference','event_key'],['Fee paise','amount_paise'],['GST paise','gst_paise'],['Total paise','total_paise'],['Recovered paise','recovered_paise'],['Status','status']],'No fee events')}catch(e){toast(e.message)}}
+async function loadPassbook(){const no=qs('#passbook-account').value;if(!no)return;try{const p=await api('/api/cms/passbook/'+encodeURIComponent(no));qs('#passbook').innerHTML=`<p>Posted balance ${money(p.account.balance)} · Unpaid fees ${money(p.account.unpaid_fees)} · Net after unpaid fees ${money(p.account.net_after_unpaid_fees)}</p>`+table(p.transactions||[],[['Date & Time (IST)','business_date',(v,r)=>esc(r&&r.created_at?String(r.created_at).slice(0,16)+' IST':(v||''))],['Reference','reference'],['Description','description'],['DR/CR','side'],['Amount','amount',v=>money(v)]],'No passbook entries')+`<h3>Fee and GST ledger (including unpaid)</h3>`+table(p.fee_events||[],[['When','created_at'],['Fee / reference','event_key'],['Fee paise','amount_paise'],['GST paise','gst_paise'],['Total paise','total_paise'],['Recovered paise','recovered_paise'],['Status','status']],'No fee events')}catch(e){toast(e.message)}}
 document.addEventListener('DOMContentLoaded',()=>{
   wirePanels('accounts');wireLogin(['CUSTOMER'],async u=>{user=u;await load()});boot(['CUSTOMER'],async u=>{user=u;await load()});
   qs('#refresh').addEventListener('click',()=>load().catch(e=>toast(e.message)));
@@ -59,7 +60,7 @@ async function loadCustomerQr(){
   const box=qs('#customer-qr-list');if(!box)return;const rows=await api('/api/customer/qr/profiles');
   if(!rows.length){box.innerHTML='<section class="card"><p class="note">No QR profile yet. Super Admin sync/provision is required.</p></section>';return;}
   box.innerHTML=rows.map(r=>`<section class="card" data-qr-card="${Number(r.id)}"><h3>${esc(r.display_name)}</h3><p>${statusBadge(r.status)} · ${esc(r.target_type)} · Ref ${esc(r.qr_ref)}</p><div class="qr-img" data-qr-image="${Number(r.id)}"><p class="note">${r.status==='ACTIVE'?'Loading QR…':'Bank/provider confirmation pending.'}</p></div>${r.status==='ACTIVE'?`<button class="btn primary" data-qr-download="${Number(r.id)}">Download / Print QR</button>`:''}${r.target_type==='CURRENT'?` <button class="btn small" data-qr-merchant="${Number(r.id)}" data-enabled="${r.merchant_print_enabled?1:0}">${r.merchant_print_enabled?'Business print enabled':'Enable business print'}</button>`:''}</section>`).join('');
-  for(const r of rows.filter(x=>x.status==='ACTIVE')){try{const blob=await apiBlob('/api/qr/'+r.id+'/image.svg');const url=URL.createObjectURL(blob);const el=qs('[data-qr-image="'+r.id+'"]',box);if(el)el.innerHTML=`<img src="${url}" alt="Payment QR" style="max-width:260px;width:100%;height:auto;background:#fff;padding:8px">`;setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){const el=qs('[data-qr-image="'+r.id+'"]',box);if(el)el.innerHTML='<p class="error">'+esc(e.message)+'</p>'}}
+  for(const r of rows.filter(x=>x.status==='ACTIVE')){try{const blob=await apiBlob('/api/qr/'+r.id+'/image.svg');const url=URL.createObjectURL(blob);const el=qs('[data-qr-image="'+r.id+'"]',box);if(el)el.innerHTML=`<img class="sty-11f804" src="${url}" alt="Payment QR">`;setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){const el=qs('[data-qr-image="'+r.id+'"]',box);if(el)el.innerHTML='<p class="error">'+esc(e.message)+'</p>'}}
   qsa('[data-qr-download]',box).forEach(b=>b.addEventListener('click',()=>downloadProtected('/api/qr/'+b.dataset.qrDownload+'/image.svg','jayalakshmi-payment-qr-'+b.dataset.qrDownload+'.svg').catch(e=>toast(e.message))));
   qsa('[data-qr-merchant]',box).forEach(b=>b.addEventListener('click',async()=>{try{await api('/api/customer/qr/'+b.dataset.qrMerchant+'/merchant-print',{method:'POST',body:JSON.stringify({enabled:b.dataset.enabled!=='1'})});toast('QR business print setting updated');await loadCustomerQr()}catch(e){toast(e.message)}}));
 }
@@ -148,7 +149,7 @@ async function collapiShowQr(id,regen){
  catch(e){box.innerHTML='<p class="error">'+esc(e.message)+'</p>';return}
  box.innerHTML=`<div class="card"><h4>Permanent Reusable QR — ${esc(q.customer_name||'')} · ${esc(showAcct(q.account_no))}</h4>
   <p class="note">Anyone can scan this to pay into this Current account. It accepts unlimited payments until you regenerate it. Each payment credits the account and (if set) notifies the client webhook.</p>
-  ${q.image_url?`<img src="${esc(q.image_url)}" alt="Reusable payment QR" style="max-width:260px;width:100%;height:auto;background:#fff;padding:8px;border-radius:8px">`:'<p class="error">QR image unavailable</p>'}
+  ${q.image_url?`<img class="sty-cf40e4" src="${esc(q.image_url)}" alt="Reusable payment QR">`:'<p class="error">QR image unavailable</p>'}
   <p><b>QR Ref:</b> <code>${esc(q.qr_ref)}</code> · <b>Status:</b> ${statusBadge(q.status)}</p>
   <p><button class="btn small" id="collapi-qr-regen" data-id="${Number(id)}">Regenerate (invalidate old QR)</button></p></div>`;
  const rb=qs('#collapi-qr-regen');if(rb)rb.addEventListener('click',()=>{if(confirm('Regenerate? The old QR will stop accepting payments immediately.'))collapiShowQr(id,true).catch(e=>toast(e.message))});
@@ -156,7 +157,7 @@ async function collapiShowQr(id,regen){
 function collapiShowCreated(r){
  const out=qs('#collapi-result');if(!out)return;const base=window.location.origin;
  const snippet=`curl -X POST ${base}/api/collect/payment-links \\\n  -H "X-Api-Key: ${r.key_id}" \\\n  -H "X-Api-Secret: ${r.secret}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"amount":"100","reference":"order-123"}'`;
- out.innerHTML=`<div class="card" style="border:1px solid #16a34a">
+ out.innerHTML=`<div class="sty-11163f card">
   <h4>API credentials created — copy the secret now</h4>
   <p class="error">${esc(r.notice||'The secret is shown only once.')}</p>
   <p><b>Key ID:</b> <code>${esc(r.key_id)}</code></p>
@@ -165,7 +166,7 @@ function collapiShowCreated(r){
   <p><b>Settles into:</b> ${esc(showAcct(r.account_no))}</p>
   ${r.pay_slug?`<p><b>Permanent dynamic payment link</b> (share with the payer — they enter any amount):</p><p><a class="btn small" href="${location.origin}/collect/?c=${encodeURIComponent(r.pay_slug)}" target="_blank" rel="noopener noreferrer">Open Payment Page</a></p><p><code>${esc(location.origin+'/collect/?c='+r.pay_slug)}</code></p>`:''}
   <p class="note">Or your client creates a payment programmatically like this:</p>
-  <pre style="white-space:pre-wrap;background:#0b1020;color:#e5e7eb;padding:12px;border-radius:8px;overflow:auto"><code>${esc(snippet)}</code></pre>
+  <pre class="sty-0fa614"><code>${esc(snippet)}</code></pre>
   <p class="note">On payment we POST a JSON <code>collection.paid</code> event to the client's webhook URL, signed with the webhook secret in header <code>X-CBS-Signature</code> (HMAC-SHA256 of the raw body).</p>
  </div>`;
 }
@@ -228,10 +229,13 @@ async function loadSavingsQr(){
     const rows=await api('/api/customer/savings-qr/profiles');
     if(!rows.length){box.innerHTML='<section class="card"><p class="note">No Savings account is eligible for the branch UPI QR. Current accounts are not included.</p></section>';return}
     box.innerHTML=rows.map(r=>{const id=Number(r.account_id);return `<section class="card" data-sqr="${id}"><h3>Jayalakshmi Savings QR • ${esc(r.branch_name)}</h3><p>A/C ${esc(r.account_no)} · ${statusBadge(r.status)}</p>${r.source==='RAZORPAY'?'<p class="note">Your own UPI QR. Your Savings balance is credited automatically once the payment is confirmed.</p>':`<p>Member payment reference: <b>${esc(r.customer_reference||'Not assigned')}</b></p><p class="note">Your Savings balance is credited only after the bank confirms the payment with your reference.</p>`}${r.source!=='RAZORPAY'?`<p><button class="btn primary" type="button" data-sqr-activate="${id}">Get my UPI QR (instant credit)</button></p>`:''}<div class="qr-img" data-sqr-img="${id}">${r.status==='ACTIVE'?'<p class="note">Loading QR…</p>':'<p class="note">QR not available for this account.</p>'}</div>${r.status==='ACTIVE'?`<button class="btn primary" type="button" data-sqr-png="${id}">Download Savings QR (PNG)</button> <button class="btn" type="button" data-sqr-svg="${id}">Download SVG</button>`:''}</section>`}).join('');
+    for(const r of rows){const id=Number(r.account_id);qs('[data-sqr="'+id+'"]',box)?.insertAdjacentHTML('beforeend','<p><button class="btn" type="button" data-sqr-poster="'+id+'">Print shop poster</button></p>');}
     for(const r of rows.filter(x=>x.status==='ACTIVE')){const id=Number(r.account_id);
-      try{const blob=await apiBlob('/api/customer/savings-qr/'+id+'/poster.svg');const url=URL.createObjectURL(blob);const el=qs('[data-sqr-img="'+id+'"]',box);if(el)el.innerHTML=`<img src="${url}" alt="Jayalakshmi Savings UPI QR" style="max-width:300px;width:100%;height:auto;background:#fff;padding:8px">`;setTimeout(()=>URL.revokeObjectURL(url),60000)}
+      try{const blob=await apiBlob('/api/customer/savings-qr/'+id+'/poster.svg');const url=URL.createObjectURL(blob);const el=qs('[data-sqr-img="'+id+'"]',box);if(el)el.innerHTML=`<img class="sty-b904f2" src="${url}" alt="Jayalakshmi Savings UPI QR">`;setTimeout(()=>URL.revokeObjectURL(url),60000)}
       catch(e){const el=qs('[data-sqr-img="'+id+'"]',box);if(el)el.innerHTML='<p class="error">'+esc(e.message)+'</p>'}}
     qsa('[data-sqr-activate]',box).forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await api('/api/customer/savings-qr/'+Number(b.dataset.sqrActivate)+'/razorpay',{method:'POST',body:JSON.stringify({})});toast('UPI QR created');loadSavingsQr()}catch(e){b.disabled=false;toast(e.message)}}));
+    // No noopener: the poster tab must inherit this tab's sessionStorage login token.
+    qsa('[data-sqr-poster]',box).forEach(b=>b.addEventListener('click',()=>window.open('poster.php?id='+Number(b.dataset.sqrPoster),'_blank')));
     qsa('[data-sqr-svg]',box).forEach(b=>b.addEventListener('click',()=>{const id=Number(b.dataset.sqrSvg);downloadProtected('/api/customer/savings-qr/'+id+'/poster.svg','jayalakshmi-savings-qr-'+id+'.svg').catch(e=>toast(e.message))}));
     qsa('[data-sqr-png]',box).forEach(b=>b.addEventListener('click',()=>downloadSavingsQrPng(Number(b.dataset.sqrPng)).catch(e=>toast(e.message))));
   }catch(e){box.innerHTML='<p class="error">'+esc(e.message)+'</p>'}
@@ -307,3 +311,32 @@ document.addEventListener('DOMContentLoaded',()=>{
   const err=qs('#login-error');if(err)new MutationObserver(()=>{if(err.textContent.trim())cbsLoader.hide()}).observe(err,{childList:true,characterData:true,subtree:true});
  });
 })();
+/* Shop Alerts (Phase 4): staff list, add/verify/remove, away toggle. */
+(()=>{
+const A='/api/customer/alert-staff/',acc=()=>qs('#sa-account')?.value||'';
+async function load(){const sel=qs('#sa-account');if(!sel)return;
+  if(!sel.querySelector('option[value]:not([value=""])')){const l=await api('/api/customer/alert-accounts');sel.innerHTML=(l||[]).map(a=>'<option value="'+esc(a.id)+'">'+esc(a.account_no)+'</option>').join('');}
+  if(!acc()){qs('#sa-list').textContent='No savings account.';return}
+  const r=await api(A+acc());qs('#sa-away').checked=!!r.owner_away;
+  qs('#sa-list').innerHTML=r.staff.length?r.staff.map(s=>'<div class="sa-row"><span>'+esc(s.name)+' · '+esc(s.mobile_masked)+' · '+esc(s.status)+'</span>'+(s.status==='PENDING'?'<input class="sa-otp" placeholder="OTP" inputmode="numeric" maxlength="6"><button class="btn small" data-sa-verify="'+esc(s.id)+'">Verify</button><button class="btn small" data-sa-resend="'+esc(s.id)+'">Resend OTP</button>':'')+'<button class="btn small" data-sa-remove="'+esc(s.id)+'">Remove</button></div>').join(''):'<p class="note">No staff added.</p>';}
+const run=f=>f().then(load).catch(e=>toast(e.message));
+document.addEventListener('DOMContentLoaded',()=>{
+  document.addEventListener('click',e=>{if(e.target.closest('[data-nav="my-qr"],[data-go="my-qr"]'))run(async()=>{})});
+  qs('#sa-account')?.addEventListener('change',()=>run(async()=>{}));
+  qs('#sa-away')?.addEventListener('change',e=>run(()=>api(A+acc()+'/away',{method:'POST',body:JSON.stringify({away:e.target.checked})})));
+  qs('#sa-form')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);run(async()=>{const r=await api(A+acc(),{method:'POST',body:JSON.stringify({name:String(f.get('name')||''),mobile:String(f.get('mobile')||'')})});e.target.reset();toast('OTP sent to staff mobile'+(r.test_otp?' (test '+r.test_otp+')':''))})});
+  qs('#sa-list')?.addEventListener('click',e=>{const v=e.target.closest('[data-sa-verify]'),d=e.target.closest('[data-sa-remove]');const rs=e.target.closest('[data-sa-resend]');if(rs)run(async()=>{const r=await api(A+acc()+'/'+rs.dataset.saResend+'/otp',{method:'POST'});toast('OTP sent'+(r&&r.test_otp?' (test '+r.test_otp+')':''))});
+    if(v)run(async()=>{await api(A+acc()+'/'+v.dataset.saVerify+'/verify',{method:'POST',body:JSON.stringify({code:v.previousElementSibling.value})});toast('Staff verified')});
+    if(d)run(()=>api(A+acc()+'/'+d.dataset.saRemove,{method:'DELETE'}));});
+});
+})();
+
+/* c14: dashboard last 10 transactions + last credit, times in IST (DB clock is IST). */
+async function recentTxns(accounts){const box=qs('#recent-txns'),lc=qs('#last-credit');if(!box)return;
+ try{const all=[];for(const a of (accounts||[])){if(!a.account_no)continue;try{const p=await api('/api/cms/passbook/'+encodeURIComponent(a.account_no));(p.transactions||[]).forEach(t=>all.push(Object.assign({acct:a.account_no},t)))}catch(e){}}
+  all.sort((x,y)=>String(y.created_at||y.business_date||'').localeCompare(String(x.created_at||x.business_date||'')));
+  const ist=t=>t.created_at?String(t.created_at).slice(0,16)+' IST':(t.business_date||'');
+  const cr=all.find(t=>String(t.side).toUpperCase()==='CR');
+  if(lc)lc.textContent=cr?('Last credit: '+money(cr.amount)+' to '+cr.acct+' at '+ist(cr)):'';
+  box.innerHTML=table(all.slice(0,10),[['Date & Time (IST)','created_at',(v,r)=>esc(ist(r))],['Account','acct'],['Description','description'],['DR/CR','side'],['Amount','amount',v=>money(v)]],'No transactions yet');
+ }catch(e){box.innerHTML='<p class="note">Could not load transactions.</p>'}}

@@ -132,6 +132,8 @@ final class QrService {
     private function postCredit(string $provider,array $x,string $raw): array {
         $event=trim((string)($x['bank_transaction_id']??$x['event_id']??$x['utr']??$x['rrn']??''));if($event==='')throw new HttpException(400,'Bank transaction identity required');$old=$this->db->fetchOne('SELECT * FROM qr_credit_events WHERE provider=? AND event_id=?',[$provider,$event]);if($old)return ['status'=>$old['posting_status'],'event_id'=>$event,'posting_reference'=>$old['posting_reference'],'idempotent_replay'=>true];
         $amount=Util::paise($x['amount']??0);$status=strtoupper(trim((string)($x['credit_status']??$x['status']??'')));$utr=trim((string)($x['utr']??$x['rrn']??$event));$id=$this->db->insert("INSERT INTO qr_credit_events(provider,event_id,utr_rrn,amount_paise,external_status,posting_status,payload_hash,created_at) VALUES(?,?,?,?,?,'RECEIVED',?,NOW())",[$provider,$event,$utr,$amount,$status,hash('sha256',$raw)]);
+        // Smart Collect 2.0: method + payer VPA on the credit record (needs database/smart_collect_vpa_v1.sql; ignored until migrated).
+        if(!empty($x['method'])){try{$this->db->execute('UPDATE qr_credit_events SET method=?,payer_vpa=? WHERE id=?',[substr((string)$x['method'],0,20),$x['payer_vpa']??null,$id]);}catch(\Throwable){}}
         if($amount<=0){$this->markEvent($id,'EXCEPTION',null,'INVALID_AMOUNT');return ['status'=>'EXCEPTION','reason'=>'INVALID_AMOUNT','event_id'=>$event];}
         if(!QrPolicy::successfulCreditStatus($status)){$this->markEvent($id,'PENDING_VERIFICATION',null,'BANK_STATUS_NOT_FINAL');return ['status'=>'PENDING_VERIFICATION','event_id'=>$event];}
         $qrRef=trim((string)($x['qr_ref']??$x['merchant_reference']??''));$pref=trim((string)($x['provider_reference']??$x['qr_provider_reference']??''));$va=trim((string)($x['virtual_account']??$x['va_number']??$x['virtual_account_number']??''));$q=null;if($qrRef!=='')$q=$this->db->fetchOne('SELECT * FROM qr_profiles WHERE qr_ref=?',[$qrRef]);if(!$q&&$pref!=='')$q=$this->db->fetchOne('SELECT * FROM qr_profiles WHERE provider_reference=?',[$pref]);if(!$q&&$va!=='')$q=$this->db->fetchOne('SELECT * FROM qr_profiles WHERE bank_virtual_account_number=? ORDER BY id DESC LIMIT 1',[$va]);
@@ -140,7 +142,10 @@ final class QrService {
         // different QR profile to redirect that verified bank-account credit to another member.
         $rzpVa=trim((string)($x['razorpay_virtual_account_id']??''));
         if($rzpVa!=='')$q=$this->razorpayVaProfile($rzpVa,$va);
-        if(!$q){$this->markEvent($id,'EXCEPTION',null,'UNKNOWN_QR');return ['status'=>'EXCEPTION','reason'=>'UNKNOWN_QR','event_id'=>$event];}
+        // Smart Collect 2.0: VA id is tried first (above). Only an UNMAPPED VA id falls back to the signed receiver's bank account number / VPA.
+        $this->ambiguousReceiver=false;
+        if(!$q&&!$this->rzpVaIdKnown($rzpVa))$q=$this->razorpayReceiverProfile((array)($x['receiver_account_numbers']??[]),trim((string)($x['receiver_vpa']??'')));
+        if(!$q){$why=$this->ambiguousReceiver?'AMBIGUOUS_RECEIVER':'UNKNOWN_QR';$this->markEvent($id,'EXCEPTION',null,$why);return ['status'=>'EXCEPTION','reason'=>$why,'event_id'=>$event];}
         $this->db->execute('UPDATE qr_credit_events SET qr_profile_id=? WHERE id=?',[$q['id'],$id]);
         if($q['status']!=='ACTIVE')return $this->toSuspense($id,$q,$amount,$utr,'QR_NOT_ACTIVE');
         try{
@@ -154,6 +159,27 @@ final class QrService {
             if(($q['target_type']??'')==='CURRENT'&&!empty($q['api_client_id'])){try{(new CollectionApiService($this->db))->notifyForQrCredit($q,$amount,$ref);}catch(\Throwable $e){error_log('COLLECTION_API_QR_NOTIFY: '.$e->getMessage());}}
             return ['status'=>'POSTED','event_id'=>$event,'qr_ref'=>$q['qr_ref'],'target_type'=>$q['target_type'],'posting_reference'=>$ref,'result'=>$result];
         }catch(\Throwable $e){return $this->toSuspense($id,$q,$amount,$utr,substr($e->getMessage(),0,180));}
+    }
+    private bool $ambiguousReceiver=false;
+    private function rzpVaIdKnown(string $id): bool {
+        if($id==='')return false;
+        foreach(['razorpay_virtual_accounts','razorpay_product_virtual_accounts'] as $t){try{if($this->db->fetchOne("SELECT 1 FROM $t WHERE rzp_va_id=? LIMIT 1",[$id]))return true;}catch(\Throwable){}}
+        return false;
+    }
+    /** Maps by receiver account number / VPA of the verified VA entity (never payer notes). Ambiguous or unmapped => null. */
+    private function razorpayReceiverProfile(array $numbers,string $vpa): ?array {
+        $this->ambiguousReceiver=false;
+        $numbers=array_values(array_filter(array_map('strval',$numbers),static fn($n)=>preg_match('/^[0-9]{6,40}$/D',$n)));
+        if(!$numbers&&$vpa==='')return null;$hits=[];
+        foreach(['razorpay_virtual_accounts','razorpay_product_virtual_accounts'] as $t){
+            $w=[];$p=[];if($numbers){$w[]='va_account_number IN ('.implode(',',array_fill(0,count($numbers),'?')).')';$p=$numbers;}
+            if($vpa!==''){$w[]='vpa_address=?';$p[]=strtolower($vpa);}
+            try{foreach($this->db->fetchAll("SELECT rzp_va_id,va_account_number FROM $t WHERE status='ACTIVE' AND rzp_va_id IS NOT NULL AND (".implode(' OR ',$w).')',$p) as $r)$hits[(string)$r['rzp_va_id']]=(string)$r['va_account_number'];}catch(\Throwable){}
+        }
+        // Two mappings share the receiver: never guess; operator review via EXCEPTION/AMBIGUOUS_RECEIVER.
+        if(count($hits)>1)$this->ambiguousReceiver=true;
+        if(count($hits)!==1)return null;
+        return $this->razorpayVaProfile((string)array_key_first($hits),(string)reset($hits));
     }
     /** Synthetic target for a verified Smart Collect VA credit. Same shape postSavings()/toSuspense() expect; no qr_profiles row. */
     private function razorpayVaProfile(string $rzpVaId,string $va): ?array {

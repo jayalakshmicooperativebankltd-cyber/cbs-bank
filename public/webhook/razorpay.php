@@ -152,6 +152,9 @@ if ($event === 'virtual_account.credited') {
     if (isset($payment['status']) && strtolower((string)$payment['status']) !== 'captured') {
         $respond(200, ['status' => 'PENDING_RECONCILIATION', 'event' => $event, 'reason' => 'NOT_CAPTURED']);
     }
+    if (!\Jayalakshmi\Domain\SmartCollectReceivers::methodAllowed($payment['method'] ?? null)) {
+        $respond(200, ['status' => 'PENDING_RECONCILIATION', 'event' => $event, 'reason' => 'METHOD_NOT_SUPPORTED']);
+    }
 }
 
 // Razorpay Standard Checkout orders (CBS-hosted /pay) settle into a current account by their order id.
@@ -204,12 +207,8 @@ $amountRupees = $amountPaise / 100;
 
 // Bank reference (UTR/RRN) for receipts/reconciliation.
 $acq = is_array($payment['acquirer_data'] ?? null) ? $payment['acquirer_data'] : [];
-$utr = trim((string) (
-    ($acq['rrn'] ?? '')
-    ?: ($acq['upi_transaction_id'] ?? '')
-    ?: ($acq['bank_transaction_id'] ?? '')
-    ?: ($payment['id'] ?? $eventId)
-));
+$scRef = \Jayalakshmi\Domain\SmartCollectReceivers::reference($payment);
+$utr = trim((string) ($scRef['reference'] ?: $eventId));
 
 // Collect note bags that may carry our qr_ref (set when the QR/VA/order was created).
 $notes = [];
@@ -224,9 +223,9 @@ $qrRef = trim((string) ($notes['qr_ref'] ?? $notes['qrRef'] ?? $notes['reference
 $providerReference = trim((string) (($qrCode['id'] ?? '') ?: ($order['id'] ?? '')));
 
 // Virtual account identity (for VA-backed QR profiles).
-$receiver = is_array($va['receivers'][0] ?? null) ? $va['receivers'][0] : [];
+$scReceivers = \Jayalakshmi\Domain\SmartCollectReceivers::fromVa($va);
 $virtualAccount = trim((string) (
-    ($receiver['account_number'] ?? '')
+    ($scReceivers['account_numbers'][0] ?? '')
     ?: ($va['id'] ?? '')
 ));
 
@@ -250,6 +249,10 @@ $canonical = [
     'virtual_account'     => $virtualAccount,
     // Smart Collect VA id (va_...): QrService matches it only against razorpay_virtual_accounts (ACTIVE).
     'razorpay_virtual_account_id' => trim((string) ($va['id'] ?? '')),
+    // Smart Collect 2.0 fallback identity: receivers of the signed VA entity (never payer notes).
+    'receiver_account_numbers' => $scReceivers['account_numbers'],
+    'receiver_vpa' => (string) ($scReceivers['vpa'] ?? ''),
+    'method' => $scRef['method'], 'payer_vpa' => $scRef['payer_vpa'],
 ];
 
 // ---- Hand off to the authoritative QR posting pipeline ----

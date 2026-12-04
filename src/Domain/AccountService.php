@@ -525,14 +525,25 @@ final class AccountService {
 
     public function customerAccounts(int $customerId): array {
         $rows=$this->db->fetchAll("SELECT a.id,a.account_no,a.account_type,a.balance_paise,a.status,COALESCE((SELECT SUM(GREATEST(s.due_paise-s.paid_paise,0)) FROM loans l JOIN loan_schedules s ON s.loan_id=l.id WHERE l.customer_id=a.customer_id AND l.status IN ('ACTIVE','OVERDUE') AND s.due_date<CURRENT_DATE),0) AS loan_overdue_paise FROM accounts a WHERE a.customer_id=? ORDER BY a.id",[$customerId]);
+        // Batch lookups: one query per table for all accounts (was several per account).
+        $ids=array_map(fn($x)=>(int)$x['id'],$rows);$nos=array_map(fn($x)=>(string)$x['account_no'],$rows);
+        $in=fn(array $v)=>implode(',',array_fill(0,count($v),'?'));
+        $feeBy=$vaBy=$zjBy=$rzBy=[];$bankRows=[];
+        if($rows){
+            foreach($this->db->fetchAll("SELECT account_id,COALESCE(SUM(total_paise-recovered_paise),0) d FROM cms_fee_events WHERE account_id IN ({$in($ids)}) AND status='DUE' GROUP BY account_id",$ids) as $x)$feeBy[(int)$x['account_id']]=(int)$x['d'];
+            foreach($this->db->fetchAll("SELECT account_id,virtual_account_number,ifsc,status FROM virtual_account_mappings WHERE account_id IN ({$in($ids)}) ORDER BY id",$ids) as $x)$vaBy[(int)$x['account_id']]=$x;
+            $bankRows=$this->db->fetchAll("SELECT virtual_account_number,ifsc,account_type FROM customer_bank_info WHERE customer_id=? AND COALESCE(virtual_account_number,'')<>'' ORDER BY id DESC",[$customerId]);
+            try{foreach($this->db->fetchAll("SELECT cbs_account_id,va_number,state FROM zjmacs_virtual_accounts WHERE cbs_account_id IN ({$in($nos)})",$nos) as $x)$zjBy[strtolower((string)$x['cbs_account_id'])]??=$x;}catch(\Throwable){}
+            try{foreach($this->db->fetchAll("SELECT account_no,va_account_number,ifsc FROM razorpay_virtual_accounts WHERE account_no IN ({$in($nos)}) AND status='ACTIVE' AND COALESCE(va_account_number,'')<>''",$nos) as $x)$rzBy[strtolower((string)$x['account_no'])]??=$x;}catch(\Throwable){}
+        }
         foreach($rows as &$r){
             $r['type']=$r['account_type'];
             $r['balance']=Util::rupees($r['balance_paise']);
-            $feeDue=(int)($this->db->fetchOne("SELECT COALESCE(SUM(total_paise-recovered_paise),0) d FROM cms_fee_events WHERE account_id=? AND status='DUE'",[(int)$r['id']])['d']??0);
+            $feeDue=$feeBy[(int)$r['id']]??0;
             $r['unpaid_fees']=Util::rupees($feeDue);
             $r['net_after_unpaid_fees']=Util::rupees((int)$r['balance_paise']-$feeDue);
             $this->decorateOverdueDisplay($r);
-            $va=$this->db->fetchOne("SELECT virtual_account_number,ifsc,status FROM virtual_account_mappings WHERE account_id=? ORDER BY id DESC LIMIT 1",[(int)$r['id']]);
+            $va=$vaBy[(int)$r['id']]??null;
             $activeVa=($va && ($va['status']??'')==='ACTIVE')?$this->normalizeVirtualAccountNumber((string)($va['virtual_account_number']??'')):'';
             $acctNoNorm=$this->normalizeVirtualAccountNumber((string)($r['account_no']??''));
             if($activeVa==='' || ($acctNoNorm!=='' && strcasecmp($activeVa,$acctNoNorm)===0)){
@@ -540,12 +551,10 @@ final class AccountService {
                 $scheme=strtoupper(str_replace([' ','_','-'],'',(string)($r['account_type']??'')));
                 $types=in_array($scheme,['CD','CURRENT','CURRENTDEPOSIT','CURRENTACCOUNT'],true)?['CURRENT','CD']:
                     (in_array($scheme,['SB','SAVING','SAVINGS','SAVINGACCOUNT','SAVINGSACCOUNT'],true)?['SAVINGS','SAVING','SB']:[]);
+                $norm=fn($x)=>strtoupper(str_replace([' ','_','-'],'',(string)($x['account_type']??'')));
                 $bank=null;
-                if($types){
-                    $marks=implode(',',array_fill(0,count($types),'?'));
-                    $bank=$this->db->fetchOne("SELECT virtual_account_number,ifsc FROM customer_bank_info WHERE customer_id=? AND COALESCE(virtual_account_number,'')<>'' AND UPPER(REPLACE(REPLACE(REPLACE(COALESCE(account_type,''),' ',''),'_',''),'-','')) IN ($marks) ORDER BY id DESC LIMIT 1",array_merge([$customerId],$types));
-                }
-                if(!$bank) $bank=$this->db->fetchOne("SELECT virtual_account_number,ifsc FROM customer_bank_info WHERE customer_id=? AND COALESCE(virtual_account_number,'')<>'' ORDER BY id DESC LIMIT 1",[$customerId]);
+                if($types)foreach($bankRows as $x)if(in_array($norm($x),$types,true)){$bank=$x;break;}
+                if(!$bank)$bank=$bankRows[0]??null;
                 $bankVa=$this->normalizeVirtualAccountNumber((string)($bank['virtual_account_number']??''));
                 if($bankVa!=='' && ($acctNoNorm==='' || strcasecmp($bankVa,$acctNoNorm)!==0)){
                     $activeVa=$bankVa;
@@ -557,7 +566,7 @@ final class AccountService {
             $r['virtual_account']=$activeVa!==''?$activeVa:null;
             $r['va_display']=$activeVa!==''?$activeVa:($va?'Allocation Pending':'NOT ALLOCATED');
             // ZJMACS virtual account takes precedence: a mapped ZJMACS VA, or an account number already in ZJMACS format.
-            try{$zj=$this->db->fetchOne("SELECT va_number,state FROM zjmacs_virtual_accounts WHERE cbs_account_id=? LIMIT 1",[(string)$r['account_no']]);}catch(\Throwable){$zj=null;}
+            $zj=$zjBy[strtolower((string)$r['account_no'])]??null;
             $zjva=$zj?(string)$zj['va_number']:(preg_match('/^ZJMACS[0-9]{10}$/',(string)$r['account_no'])?(string)$r['account_no']:'');
             if($zjva!==''){
                 $st=$zj?(string)$zj['state']:'RESERVED';
@@ -566,21 +575,21 @@ final class AccountService {
                 $digits=Util::virtualAccountDisplay($zjva);
                 $r['va_display']=$digits!==''?$digits:($st!=='ACTIVE'?'Allocation Pending ('.$st.')':'Allocation Pending');
             }
-            $this->enrichVirtualAccountFields($r);
+            $this->enrichVirtualAccountFields($r,['rz'=>$rzBy[strtolower((string)$r['account_no'])]??null,'zj'=>$zj]);
             unset($r['balance_paise'],$r['account_type'],$r['id']);
         }
         return $rows;
     }
 
-    private function enrichVirtualAccountFields(array &$r): void {
+    private function enrichVirtualAccountFields(array &$r,?array $pre=null): void {
         // Razorpay Smart Collect VA issued for this CBS account (credits arrive via the signed Razorpay webhook).
         $r['razorpay_va_number']=null;$r['razorpay_va_ifsc']=null;
         try{
-            $rz=$this->db->fetchOne("SELECT va_account_number,ifsc FROM razorpay_virtual_accounts WHERE account_no=? AND status='ACTIVE' AND COALESCE(va_account_number,'')<>'' LIMIT 1",[(string)($r['account_no']??'')]);
+            $rz=$pre?$pre['rz']:$this->db->fetchOne("SELECT va_account_number,ifsc FROM razorpay_virtual_accounts WHERE account_no=? AND status='ACTIVE' AND COALESCE(va_account_number,'')<>'' LIMIT 1",[(string)($r['account_no']??'')]);
             if($rz){$r['razorpay_va_number']=(string)$rz['va_account_number'];$r['razorpay_va_ifsc']=$rz['ifsc']!==null?(string)$rz['ifsc']:null;}
         }catch(\Throwable){}
         try{
-            $zj=$this->db->fetchOne('SELECT va_number,state FROM zjmacs_virtual_accounts WHERE cbs_account_id=? LIMIT 1',[(string)($r['account_no']??'')]);
+            $zj=$pre?$pre['zj']:$this->db->fetchOne('SELECT va_number,state FROM zjmacs_virtual_accounts WHERE cbs_account_id=? LIMIT 1',[(string)($r['account_no']??'')]);
         }catch(\Throwable){$zj=null;}
         $zjva=$zj?trim((string)($zj['va_number']??'')):'';
         if($zjva===''&&preg_match('/^ZJMACS[0-9]{10}$/i',(string)($r['account_no']??'')))$zjva=(string)$r['account_no'];

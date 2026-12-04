@@ -21,7 +21,7 @@ final class RazorpayVaExceptions {
 
     /** Idempotently record a review item. Returns true when a NEW row was created. */
     public function record(string $kind, string $externalRef, ?string $paymentId, ?string $vaId, ?int $amountPaise, string $detail): bool {
-        if (!in_array($kind, ['REFUND', 'REQUIRES_REVIEW'], true) || $externalRef === '') {
+        if (!in_array($kind, ['REFUND', 'REQUIRES_REVIEW', 'UNKNOWN_LINK'], true) || $externalRef === '') {
             throw new \InvalidArgumentException('Invalid exception record');
         }
         $n = $this->db->execute(

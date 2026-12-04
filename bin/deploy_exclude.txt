@@ -1,0 +1,8 @@
+# Dev-only files: do NOT upload to production. One path/glob per line (relative to project root).
+bin/migrate_missing.php
+bin/local_payment_balance_uat.php
+bin/demo_*.php
+bin/repair_shifted_*.php
+bin/scan_shifted_rows.php
+database/_peek_*
+database/repair_*

@@ -170,6 +170,17 @@ final class Api {
         $rt->add('GET','/api/superadmin/savings-qr/events',fn(Request $r)=>$branchSavingsQr->events($this->auth->require($r,['SUPER_ADMIN'])));
         $rt->add('GET','/api/customer/savings-qr/profiles',fn(Request $r)=>$branchSavingsQr->customerList($this->customer($r)));
         $rt->add('GET','/api/customer/savings-qr/{id}/poster.svg',fn(Request $r,$p)=>new RawResponse($branchSavingsQr->poster((int)$p['id'],$this->customer($r)),'image/svg+xml',200,['Cache-Control'=>'no-store','Content-Disposition'=>'attachment; filename="jayalakshmi-savings-upi.svg"','X-Content-Type-Options'=>'nosniff']));
+        // Phase 4 shop-alert staff: owner only, own account only (ownership checked in service).
+        $alertStaff=new \Jayalakshmi\Domain\MerchantAlertStaff($this->db);
+        $rt->add('GET','/api/customer/alert-accounts',fn(Request $r)=>$alertStaff->accounts($this->customer($r)));
+        $rt->add('GET','/api/customer/alert-staff/{id}',fn(Request $r,$p)=>$alertStaff->list((int)$p['id'],$this->customer($r)));
+        $rt->add('POST','/api/customer/alert-staff/{id}',fn(Request $r,$p)=>$alertStaff->add((int)$p['id'],$this->body($r),$this->customer($r)));
+        $rt->add('POST','/api/customer/alert-staff/{id}/away',fn(Request $r,$p)=>$alertStaff->setAway((int)$p['id'],(bool)($this->body($r)['away']??false),$this->customer($r)));
+        $rt->add('POST','/api/customer/alert-staff/{id}/{sid}/otp',fn(Request $r,$p)=>$alertStaff->resendOtp((int)$p['id'],(int)$p['sid'],$this->customer($r)));
+        $rt->add('POST','/api/customer/alert-staff/{id}/{sid}/verify',fn(Request $r,$p)=>$alertStaff->verify((int)$p['id'],(int)$p['sid'],(string)($this->body($r)['code']??''),$this->customer($r)));
+        $rt->add('DELETE','/api/customer/alert-staff/{id}/{sid}',fn(Request $r,$p)=>$alertStaff->remove((int)$p['id'],(int)$p['sid'],$this->customer($r)));
+        $rt->add('GET','/api/customer/savings-qr/{id}/poster-info',fn(Request $r,$p)=>(new \Jayalakshmi\Domain\RazorpayVirtualAccountService($this->db))->posterInfo((int)$p['id'],$this->customer($r)));
+        $rt->add('GET','/api/customer/savings-qr/{id}/vpa-qr.svg',fn(Request $r,$p)=>new RawResponse((new \Jayalakshmi\Domain\RazorpayVirtualAccountService($this->db))->vpaQrSvg((int)$p['id'],$this->customer($r)),'image/svg+xml',200,['Cache-Control'=>'no-store','X-Content-Type-Options'=>'nosniff']));
         $rt->add('POST','/api/customer/savings-qr/{id}/razorpay',fn(Request $r,$p)=>$branchSavingsQr->provisionRazorpayQr((int)$p['id'],$this->customer($r)));
         $rt->add('POST','/api/superadmin/savings-qr/accounts/{id}/razorpay',fn(Request $r,$p)=>$branchSavingsQr->provisionRazorpayQr((int)$p['id'],$this->auth->require($r,['SUPER_ADMIN'])));
         $rt->add('POST','/api/relay/savings-qr/sms',fn(Request $r)=>$branchSavingsQr->relaySms($r));

@@ -86,6 +86,7 @@ final class AuthService {
             throw new HttpException(401,$msg);
         }
         $this->db->execute("UPDATE users SET failed_login_count=0,locked_until=NULL,last_login_at=NOW() WHERE id=?",[$u['id']]);
+        if(self::mfaBlocks((string)($u['role']??''),(bool)($u['mfa_enabled']??false),Env::get('MFA_ENFORCE'),Env::get('APP_ENV','production')??'production'))throw new HttpException(403,'MFA enrollment required');
         if((bool)($u['mfa_enabled']??false)){
             $challenge=$this->codec->issue(['sub'=>(int)$u['id'],'stage'=>'mfa','username'=>$u['username']],300);
             return ['mfa_required'=>true,'challenge_token'=>$challenge,'expires_in'=>300,'user'=>['username'=>$u['username'],'role'=>$u['role']]];
@@ -93,6 +94,11 @@ final class AuthService {
         $out=$this->issueAccess($u);
         $out['user']=EmployeeRoleService::hydrate($this->db,array_merge($u,$out['user']));
         return $out;
+    }
+    /** Privileged roles without MFA are refused. MFA_ENFORCE=0/1 overrides; default on in production only. Enroll with bin/mfa_enroll.php. */
+    public static function mfaBlocks(string $role,bool $mfaEnabled,?string $enforce,string $appEnv): bool {
+        $on=$enforce!==null&&$enforce!==''?filter_var($enforce,FILTER_VALIDATE_BOOLEAN):$appEnv==='production';
+        return $on&&!$mfaEnabled&&in_array($role,['SUPER_ADMIN','ADMIN'],true);
     }
     public function verifyMfa(string $challenge,string $code): array {
         try{$p=$this->codec->verify($challenge);}catch(\Throwable $e){throw new HttpException(401,'Invalid or expired MFA challenge');}
